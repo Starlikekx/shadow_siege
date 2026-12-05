@@ -130,6 +130,64 @@
       color: #cfe0ff;
     }
 
+    .info-board-panel {
+      background: var(--surface);
+      border: 1px solid rgba(79, 140, 255, 0.42);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .info-board-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .info-board-header h2 {
+      font-size: 1rem;
+      color: #cfe0ff;
+    }
+
+    .info-board-readonly {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 46px;
+    }
+
+    .info-board-readonly.empty {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    textarea.info-board-textarea {
+      width: 100%;
+      min-height: 115px;
+      resize: vertical;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    textarea.info-board-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
     .rt-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -543,6 +601,19 @@
 
     <!-- TAB 1: AUFSTELLUNG -->
     <section id="tab-defense">
+      <div class="info-board-panel">
+        <div class="info-board-header">
+          <h2>Anweisungen &amp; Informationen</h2>
+          <span class="muted" id="announcementsHintText">Wichtige Hinweise der Clanleitung zur aktuellen Belagerung.</span>
+        </div>
+        <div id="announcementsReadonly" class="info-board-readonly empty">Keine aktuellen Anweisungen hinterlegt.</div>
+        <textarea
+          id="announcementsEditor"
+          class="info-board-textarea hidden"
+          placeholder="Hier Anweisungen, Taktiken oder Hinweise für den Clan eingeben und anschließend oben über „Für alle speichern (GitHub)“ veröffentlichen..."
+        ></textarea>
+      </div>
+
       <div class="rt-panel">
         <div class="rt-panel-header">
           <h2>Reserveteam-Übersicht (RT✅)</h2>
@@ -661,6 +732,7 @@
     ]);
 
     const FALLBACK_STATE = {
+      announcements: "",
       members: [
         { name: "Ganschi", fourthTeam: "Nein", reserveTeam: "Nein" },
         { name: "NachtSchwinge", fourthTeam: "Ja", reserveTeam: "Nein" },
@@ -823,6 +895,9 @@
 
     function normalizeLoadedState(rawState) {
       const normalized = rawState && typeof rawState === "object" ? rawState : structuredClone(FALLBACK_STATE);
+      if (typeof normalized.announcements !== "string") {
+        normalized.announcements = "";
+      }
       if (!Array.isArray(normalized.members)) normalized.members = [];
       normalized.members.forEach(m => {
         if ("level" in m) delete m.level;
@@ -1028,10 +1103,42 @@
       }
     }
 
-    function markDirty() {
+    function markDirty(skipFullRender = false) {
       if (!isAdmin) return;
       hasUnsavedChanges = true;
-      renderAll();
+      if (skipFullRender) {
+        updateAdminChrome();
+      } else {
+        renderAll();
+      }
+    }
+
+    function renderAnnouncements() {
+      const readonlyBox = document.getElementById("announcementsReadonly");
+      const editorBox = document.getElementById("announcementsEditor");
+      const hintText = document.getElementById("announcementsHintText");
+      const text = state.announcements || "";
+
+      if (isAdmin) {
+        readonlyBox.classList.add("hidden");
+        editorBox.classList.remove("hidden");
+        if (editorBox.value !== text) {
+          editorBox.value = text;
+        }
+        hintText.textContent = "Text eingeben und oben auf „Für alle speichern (GitHub)“ klicken.";
+      } else {
+        editorBox.classList.add("hidden");
+        readonlyBox.classList.remove("hidden");
+        const trimmed = text.trim();
+        if (trimmed) {
+          readonlyBox.classList.remove("empty");
+          readonlyBox.textContent = text;
+        } else {
+          readonlyBox.classList.add("empty");
+          readonlyBox.textContent = "Keine aktuellen Anweisungen hinterlegt.";
+        }
+        hintText.textContent = "Wichtige Hinweise der Clanleitung zur aktuellen Belagerung.";
+      }
     }
 
     function updateAdminChrome() {
@@ -1565,6 +1672,7 @@
     function renderAll() {
       updateTeamCounterBadge();
       updateAdminChrome();
+      renderAnnouncements();
       const filter = document.getElementById("globalSearch").value.trim();
       renderReserveTeamBoxes(filter);
       renderPosten(filter);
@@ -1576,6 +1684,12 @@
       renderMembersTable(filter);
       renderPlayerSlotLookup();
     }
+
+    document.getElementById("announcementsEditor").addEventListener("input", e => {
+      if (!isAdmin) return;
+      state.announcements = e.target.value;
+      markDirty(true);
+    });
 
     document.getElementById("refreshCloudBtn").addEventListener("click", () => loadFromGitHub(false));
     document.getElementById("adminAuthBtn").addEventListener("click", () => openModal("login"));
