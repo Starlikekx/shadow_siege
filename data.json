@@ -2,199 +2,166 @@
   "members": [
     {
       "name": "Ganschi",
-      "level": 88,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "NachtSchwinge",
-      "level": 100,
       "fourthTeam": "Ja",
       "reserveTeam": "Nein"
     },
     {
       "name": "--Aryama--",
-      "level": 100,
       "fourthTeam": "Ja",
       "reserveTeam": "Nein"
     },
     {
       "name": "Blechmann",
-      "level": 89,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "Tungil",
-      "level": 80,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "ShadowKing2nd",
-      "level": 71,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "Arthuuuz",
-      "level": 59,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "Mortican",
-      "level": 100,
       "fourthTeam": "Ja",
       "reserveTeam": "Nein"
     },
     {
       "name": "BRM80",
-      "level": 100,
       "fourthTeam": "Ja",
       "reserveTeam": "Nein"
     },
     {
       "name": "Kazoi",
-      "level": 100,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "Abraka_dabra",
-      "level": 100,
       "fourthTeam": "Ja",
       "reserveTeam": "Nein"
     },
     {
       "name": "Malapropos",
-      "level": 100,
       "fourthTeam": "Ja",
       "reserveTeam": "Nein"
     },
     {
       "name": "Vallbrand",
-      "level": 100,
       "fourthTeam": "Ja",
       "reserveTeam": "Nein"
     },
     {
       "name": "Starlikekx",
-      "level": 100,
       "fourthTeam": "Ja",
       "reserveTeam": "Nein"
     },
     {
       "name": "Albaner19996",
-      "level": 87,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "GonFreecs92",
-      "level": 100,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "Elidas1989",
-      "level": 89,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "h3adhunt3rz",
-      "level": 99,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "SirBerster",
-      "level": 88,
       "fourthTeam": "Ja",
       "reserveTeam": "Nein"
     },
     {
       "name": "TOX_Snowflake",
-      "level": 91,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "Yell Over",
-      "level": 89,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "strain 19",
-      "level": 77,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "Rick2601",
-      "level": 88,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "BITTE BESETZEN",
-      "level": 1,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "DarkEpic",
-      "level": 86,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "Verena Rae",
-      "level": 100,
       "fourthTeam": "Ja",
       "reserveTeam": "Nein"
     },
     {
       "name": "ShadowReaper",
-      "level": 79,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "Taigalnomata",
-      "level": 45,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "Venomous Diva",
-      "level": 55,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "DEGOLI",
-      "level": 54,
       "fourthTeam": "Ja",
       "reserveTeam": "Nein"
     },
     {
       "name": "NICHT-EXISTENT",
-      "level": 69,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "FREIHALTEN",
-      "level": 100,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     },
     {
       "name": "Mit Bedingungen besetzen",
-      "level": 100,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     }
@@ -238,15 +205,15 @@
     },
     {
       "id": "Posten 10",
-      "player": "DarkEpic"
+      "player": "Bedingungen"
     },
     {
       "id": "Posten 11",
-      "player": "SirBerster"
+      "player": "Bedingungen"
     },
     {
       "id": "Posten 12",
-      "player": "Mit Bedingungen besetzen"
+      "player": "Bedingungen"
     },
     {
       "id": "Posten 13",
@@ -254,11 +221,11 @@
     },
     {
       "id": "Posten 14",
-      "player": "Blechmann"
+      "player": "Bedingungen"
     },
     {
       "id": "Posten 15",
-      "player": "Malapropos"
+      "player": "Bedingungen"
     },
     {
       "id": "Posten 16",
