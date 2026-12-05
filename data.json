@@ -116,11 +116,6 @@
       "reserveTeam": "Nein"
     },
     {
-      "name": "BITTE BESETZEN",
-      "fourthTeam": "Nein",
-      "reserveTeam": "Nein"
-    },
-    {
       "name": "DarkEpic",
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
@@ -148,21 +143,6 @@
     {
       "name": "DEGOLI",
       "fourthTeam": "Ja",
-      "reserveTeam": "Nein"
-    },
-    {
-      "name": "NICHT-EXISTENT",
-      "fourthTeam": "Nein",
-      "reserveTeam": "Nein"
-    },
-    {
-      "name": "FREIHALTEN",
-      "fourthTeam": "Nein",
-      "reserveTeam": "Nein"
-    },
-    {
-      "name": "Mit Bedingungen besetzen",
-      "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     }
   ],
