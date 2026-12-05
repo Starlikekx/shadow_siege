@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clan Belagerungs- &amp; Verteidigungsaufstellung</title>
+  <style>
+    :root {
+      --bg: #0f131a;
+      --surface: #171d28;
+      --surface-2: #1f2736;
+      --border: #2d384d;
+      --text: #eef2f7;
+      --muted: #9aa7bd;
+      --accent: #4f8cff;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .mode-pill.view {
+      background: rgba(79, 140, 255, 0.16);
+      color: #9ec0ff;
+      border: 1px solid rgba(79, 140, 255, 0.4);
+    }
+
+    .mode-pill.edit {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .panel h2 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: #cfe0ff;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="password"],
+    select {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.92rem;
+    }
+
+    input:disabled,
+    select:disabled {
+      opacity: 0.85;
+      cursor: not-allowed;
+      background: #141923;
+    }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    button:hover { opacity: 0.9; }
+    button.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    button.success { background: var(--accent-2); color: #07140b; }
+    button.danger { background: var(--danger); }
+    button.small { padding: 5px 9px; font-size: 0.8rem; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .group-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .group-box:last-child { margin-bottom: 0; }
+
+    .group-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #b7ccff;
+      margin-bottom: 6px;
+    }
+
+    .slot-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .slot-row:last-child { margin-bottom: 0; }
+
+    .slot-label {
+      min-width: 62px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .readonly-slot-value {
+      flex: 1;
+      background: #141923;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .readonly-slot-value.free {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .player-lookup-result {
+      margin-top: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.88rem;
+    }
+
+    .player-lookup-result ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    th {
+      color: #cfe0ff;
+      background: var(--surface-2);
+      font-weight: 700;
+    }
+
+    .add-member-form {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 13, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .modal-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .status-yes {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .status-no {
+      background: rgba(154, 167, 189, 0.12);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 780px) {
+      .add-member-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hidden { display: none !important; }
+
+    .muted { color: var(--muted); font-size: 0.82rem; }
+    .error-text { color: #fca5a5; font-size: 0.82rem; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Clan Belagerungs- &amp; Verteidigungsaufstellung</h1>
+        <p>Standardmäßig schreibgeschützt für Clanmitglieder – Bearbeiten nur mit Admin-PIN</p>
+        <div id="modeBadge" class="mode-pill view">Nur Lesen (Clan-Ansicht)</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button class="secondary small" id="adminAuthBtn">Admin-Login</button>
+        <button class="secondary small hidden" id="lockAdminBtn">Sperren (Nur Lesen)</button>
+        <button class="secondary small hidden" id="changePinBtn">PIN ändern</button>
+        <button class="secondary small hidden" id="exportJsonBtn">JSON exportieren</button>
+        <button class="danger small hidden" id="resetDataBtn">Standard laden</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="panel">
+        <h2>Suchfunktion (Spieler, Posten, Turm, Burg)</h2>
+        <input type="text" id="globalSearch" placeholder="z. B. SirBerster, Magieturm, Posten 07, Burg..." />
+        <p class="muted" style="margin-top:6px;">Filtert Slots, Gebäude und Mitglieder live (für alle nutzbar).</p>
+      </div>
+
+      <div class="panel">
+        <h2>Meine zugewiesenen Slots suchen</h2>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="playerSlotInput" list="memberDatalist" placeholder="Spielername eingeben (z. B. SirBerster)..." />
+          <button id="playerSlotBtn" class="small">Anzeigen</button>
+        </div>
+        <datalist id="memberDatalist"></datalist>
+        <div id="playerSlotOutput" class="player-lookup-result">
+          <span class="muted">Gib einen Spielernamen ein, um alle zugewiesenen Slots zu sehen (z. B. <em>SerBerster - Magieturm 1, Gruppe 2, Slot 3</em>).</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="defense">Aufstellung (Posten, Türme &amp; Burg)</button>
+      <button class="tab-btn" data-tab="members">Mitglieder &amp; Optionen</button>
+    </div>
+
+    <!-- TAB 1: AUFSTELLUNG -->
+    <section id="tab-defense">
+      <h2 style="margin-bottom:10px;">1. Posten (01–18)</h2>
+      <div id="postenGrid" class="grid-cards"></div>
+
+      <h2 style="margin-bottom:10px;">2. Magietürme</h2>
+      <div id="magicTowersGrid" class="grid-cards"></div>
+
+      <h2 style="margin-bottom:10px;">3. Defensivtürme</h2>
+      <div id="defenseTowersGrid" class="grid-cards"></div>
+
+      <h2 style="margin-bottom:10px;">4. Mana-Schreine</h2>
+      <div id="manaShrinesGrid" class="grid-cards"></div>
+
+      <h2 style="margin-bottom:10px;">5. Hochburg</h2>
+      <div id="castleGrid" class="grid-cards"></div>
+    </section>
+
+    <!-- TAB 2: MITGLIEDER -->
+    <section id="tab-members" class="hidden">
+      <div id="addMemberPanel" class="panel hidden" style="margin-bottom:16px;">
+        <h2>Neues Mitglied anlegen (Nur Admin)</h2>
+        <form id="addMemberForm" class="add-member-form">
+          <input type="text" id="newMemberName" placeholder="Mitgliedername" required />
+          <input type="number" id="newMemberLevel" min="1" max="100" value="100" placeholder="Level" required />
+          <select id="newMemberFourthTeam">
+            <option value="Nein">4. Team setzen?: Nein</option>
+            <option value="Ja">4. Team setzen?: Ja</option>
+          </select>
+          <select id="newMemberReserveTeam">
+            <option value="Nein">Reserveteam stellen?: Nein</option>
+            <option value="Ja">Reserveteam stellen?: Ja</option>
+          </select>
+          <button type="submit">+ Hinzufügen</button>
+        </form>
+      </div>
+
+      <div id="viewOnlyMembersNotice" class="panel" style="margin-bottom:16px;">
+        <p class="muted">Ansicht für Clanmitglieder: Änderungen an Slots, „4. Team setzen?“, „Reserveteam stellen?“ oder Mitgliedern sind gesperrt. Klicke oben rechts auf <strong>Admin-Login</strong>, um zu bearbeiten.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Member</th>
+              <th>Level</th>
+              <th>4. Team setzen?</th>
+              <th>Reserveteam stellen?</th>
+              <th>Zugewiesene Slots</th>
+              <th id="memberActionHeader" class="hidden">Aktion</th>
+            </tr>
+          </thead>
+          <tbody id="membersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ADMIN PIN MODAL -->
+  <div id="pinModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="pinModalTitle">Admin-PIN eingeben</h3>
+      <p id="pinModalDesc" class="muted">Standard-PIN für den ersten Login: <strong>1234</strong> (kann danach geändert werden).</p>
+      <input type="password" id="pinInput" placeholder="Admin-PIN" style="margin-top:10px;" />
+      <div id="pinError" class="error-text hidden"></div>
+      <div class="modal-actions">
+        <button type="button" class="secondary small" id="pinCancelBtn">Abbrechen</button>
+        <button type="button" class="success small" id="pinConfirmBtn">Bestätigen</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "clan_aufstellung_v2";
+    const PIN_STORAGE_KEY = "clan_aufstellung_admin_pin_v1";
+    const DEFAULT_PIN = "1234";
+
+    const DEFAULT_STATE = {
+      members: [
+        { name: "Milas Obscurus", level: 100, fourthTeam: "Ja", reserveTeam: "Nein" },
+        { name: "χάος - Nataraya", level: 100, fourthTeam: "Ja", reserveTeam: "Nein" },
+        { name: "Ganschi", level: 88, fourthTeam: "Nein", reserveTeam: "Nein" },
+        { name: "NachtSchwinge", level: 100, fourthTeam: "Nein", reserveTeam: "Nein" },
+        { name: "--Aryama--", level: 100, fourthTeam: "Ja", reserveTeam: "Nein" },
+        { name: "Blechmann", level: 89, fourthTeam: "Nein", reserveTeam: "Nein" },
+        { name: "Tungil", level: 80, fourthTeam: "Nein", reserveTeam: "Nein" },
+        { name: "ShadowKing2nd", level: 71, fourthTeam: "Nein", reserveTeam: "Nein" },
+        { name: "Arthuuuz", level: 59, fourthTeam: "Nein", reserveTeam: "Nein" },
+        { name: "Mortican", level: 100, fourthTeam: "Ja", reserveTeam: "Nein" },
+        { name: "BRM80", level: 100, fourthTeam: "Ja", reserveTeam: "Nein" },
+        { name: "Kazoi", level: 100, fourthTeam: "Nein", reserveTeam: "Nein" },
+        { name: "Abraka_dabra", level: 100, fourthTeam: "Ja", reserveTeam: "Nein" },
+        { name: "Malapropos", level: 100, fourthTeam: "Ja", reserveTeam: "Nein" },
+        { name: "Vallbrand", level: 100, fourthTeam: "Ja", reserveTeam: "Nein" },
+        { name: "Starlikekx", level: 100, fourthTeam: "Ja", reserveTeam: "Nein" },
+        { name: "Albaner19996", level: 87, fourthTeam: "Nein", reserveTeam: "Nein" },
+        { name: "GonFreecs92", level: 100, fourthTeam: "Nein", reserveTeam: "Nein" },
+        { name: "Elidas1989", level: 89, fourthTeam: "Nein", reserveTeam: "Nein" },
+        { name: "h3adhunt3rz", level: 99, fourthTeam: "Nein", reserveTeam: "Nein" },
+        { name: "SirBerster", level: 88, fourthTeam: "Ja", reserveTeam: "Nein" },
+        { name: "TOX_Snowflake", level: 91, fourthTeam: "Nein", reserveTeam: "Nein" },
+        { name: "Yell Over", level: 89, fourthTeam: "Nein", reserveTeam: "Nein" },
+        { name: "strain 19", level: 77, fourthTeam: "Nein", reserveTeam: "Nein" },
+        { name: "Rick2601", level: 88, fourthTeam: "Nein", reserveTeam: "Nein" },
+        { name: ".Meatball", level: 100, fourthTeam: "Ja", reserveTeam: "Nein" },
+        { name: "Meatball", level: 100, fourthTeam: "Ja", reserveTeam: "Nein" },
+        { name: "Djangq", level: 100, fourthTeam: "Ja", reserveTeam: "Nein" },
+        { name: "Exxo", level: 100, fourthTeam: "Ja", reserveTeam: "Nein" }
+      ],
+      posten: [
+        { id: "Posten 01", player: "Ganschi" },
+        { id: "Posten 02", player: "Arthuuuz" },
+        { id: "Posten 03", player: "Arthuuuz" },
+        { id: "Posten 04", player: "strain 19" },
+        { id: "Posten 05", player: "Arthuuuz" },
+        { id: "Posten 06", player: "χάος - Nataraya" },
+        { id: "Posten 07", player: "Abraka_dabra" },
+        { id: "Posten 08", player: "SirBerster" },
+        { id: "Posten 09", player: "Elidas1989" },
+        { id: "Posten 10", player: "Miles Obscurus" },
+        { id: "Posten 11", player: "--Aryama--" },
+        { id: "Posten 12", player: "Meatball" },
+        { id: "Posten 13", player: "Kazoi" },
+        { id: "Posten 14", player: "Blechmann" },
+        { id: "Posten 15", player: "Malapropos" },
+        { id: "Posten 16", player: "ShadowKing2nd" },
+        { id: "Posten 17", player: "Albaner19996" },
+        { id: "Posten 18", player: "h3adhunt3rz" }
+      ],
+      magicTowers: [
+        {
+          name: "Magieturm 01 (rechts)",
+          shortName: "Magieturm 1",
+          groups: [
+            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["Abraka_dabra", "--Aryama--", ""] },
+            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["", "", ""] }
+          ]
+        },
+        {
+          name: "Magieturm 02 (links)",
+          shortName: "Magieturm 2",
+          groups: [
+            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["Ganschi", "Elidas1989", "Tungil"] },
+            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["Vallbrand", "", ""] }
+          ]
+        },
+        {
+          name: "Magieturm 03 (links)",
+          shortName: "Magieturm 3",
+          groups: [
+            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["Albaner19996", "Mortican", "Rick2601"] },
+            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["Tungil", "", ""] }
+          ]
+        },
+        {
+          name: "Magieturm 04 (mitte)",
+          shortName: "Magieturm 4",
+          groups: [
+            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["Kazoi", "SirBerster", "Vallbrand"] },
+            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["Djangq", "", ""] }
+          ]
+        }
+      ],
+      defenseTowers: [
+        {
+          name: "Defensivturm 01 (rechts)",
+          shortName: "Defensivturm 1",
+          groups: [
+            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["Abraka_dabra", "Yell Over", "BRM80"] },
+            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["", "", ""] }
+          ]
+        },
+        {
+          name: "Defensivturm 02 (links)",
+          shortName: "Defensivturm 2",
+          groups: [
+            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["GonFreecs92", "Yell Over", "Tungil"] },
+            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["Mortican", "", ""] }
+          ]
+        },
+        {
+          name: "Defensivturm 03 (mitte)",
+          shortName: "Defensivturm 3",
+          groups: [
+            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["ShadowKing2nd", "Meatball", "TOX_Snowflake"] },
+            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["", "", ""] }
+          ]
+        },
+        {
+          name: "Defensivturm 04 (rechts)",
+          shortName: "Defensivturm 4",
+          groups: [
+            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["Mortican", "--Aryama--", "χάος - Nataraya"] },
+            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["ShadowKing2nd", "Starlikekx", ""] }
+          ]
+        },
+        {
+          name: "Defensivturm 05 (links)",
+          shortName: "Defensivturm 5",
+          groups: [
+            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["TOX_Snowflake", "Djangq", "Miles Obscurus"] },
+            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["Blechmann", "Starlikekx", "Malapropos"] }
+          ]
+        }
+      ],
+      manaShrines: [
+        {
+          name: "Mana-Schrein 01 (rechts)",
+          shortName: "Mana-Schrein 1",
+          groups: [
+            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["strain 19", "GonFreecs92", "Rick2601"] },
+            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["NachtSchwinge", "h3adhunt3rz", "Yell Over"] }
+          ]
+        },
+        {
+          name: "Mana-Schrein 02 (links)",
+          shortName: "Mana-Schrein 2",
+          groups: [
+            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["h3adhunt3rz", "BRM80", "Kazoi"] },
+            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["Vallbrand", "Rick2601", "GonFreecs92"] },
+            { name: "Gruppe 03", shortGroup: "Gruppe 3", slots: ["Abraka_dabra", "", ""] }
+          ]
+        }
+      ],
+      castleGroups: [
+        { name: "H-Burg Gruppe 01", slots: ["strain 19", "χάος - Nataraya", "Mortican"] },
+        { name: "H-Burg Gruppe 02", slots: ["NachtSchwinge", "Elidas1989", "SirBerster"] },
+        { name: "H-Burg Gruppe 03", slots: ["Ganschi", "Djangq", "BRM80"] },
+        { name: "H-Burg Gruppe 04", slots: ["Meatball", "BRM80", "Starlikekx"] },
+        { name: "H-Burg Gruppe 05", slots: ["Miles Obscurus", "Vallbrand", "Malapropos"] },
+        { name: "H-Burg Gruppe 06", slots: ["Djangq", "--Aryama--", "χάος - Nataraya"] },
+        { name: "H-Burg Gruppe 07", slots: ["Miles Obscurus", "Blechmann", "Malapropos"] },
+        { name: "H-Burg Gruppe 08", slots: ["NachtSchwinge", "Meatball", "SirBerster"] },
+        { name: "H-Burg Gruppe 09", slots: ["Starlikekx", "", ""] }
+      ]
+    };
+
+    let isAdmin = false;
+    let modalMode = null;
+
+    function getStoredPin() {
+      return localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_PIN;
+    }
+
+    function setStoredPin(newPin) {
+      localStorage.setItem(PIN_STORAGE_KEY, newPin);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return JSON.parse(raw);
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      if (!isAdmin) return;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function updateAdminChrome() {
+      const badge = document.getElementById("modeBadge");
+      const authBtn = document.getElementById("adminAuthBtn");
+      const lockBtn = document.getElementById("lockAdminBtn");
+      const pinBtn = document.getElementById("changePinBtn");
+      const expBtn = document.getElementById("exportJsonBtn");
+      const rstBtn = document.getElementById("resetDataBtn");
+      const addPanel = document.getElementById("addMemberPanel");
+      const viewNotice = document.getElementById("viewOnlyMembersNotice");
+      const actionHeader = document.getElementById("memberActionHeader");
+
+      if (isAdmin) {
+        badge.className = "mode-pill edit";
+        badge.textContent = "Admin-Modus aktiv (Bearbeiten erlaubt)";
+        authBtn.classList.add("hidden");
+        lockBtn.classList.remove("hidden");
+        pinBtn.classList.remove("hidden");
+        expBtn.classList.remove("hidden");
+        rstBtn.classList.remove("hidden");
+        addPanel.classList.remove("hidden");
+        viewNotice.classList.add("hidden");
+        actionHeader.classList.remove("hidden");
+      } else {
+        badge.className = "mode-pill view";
+        badge.textContent = "Nur Lesen (Clan-Ansicht)";
+        authBtn.classList.remove("hidden");
+        lockBtn.classList.add("hidden");
+        pinBtn.classList.add("hidden");
+        expBtn.classList.add("hidden");
+        rstBtn.classList.add("hidden");
+        addPanel.classList.add("hidden");
+        viewNotice.classList.remove("hidden");
+        actionHeader.classList.add("hidden");
+      }
+    }
+
+    function openPinModal(mode) {
+      modalMode = mode;
+      const modal = document.getElementById("pinModal");
+      const title = document.getElementById("pinModalTitle");
+      const desc = document.getElementById("pinModalDesc");
+      const input = document.getElementById("pinInput");
+      const err = document.getElementById("pinError");
+
+      err.classList.add("hidden");
+      err.textContent = "";
+      input.value = "";
+
+      if (mode === "login") {
+        title.textContent = "Admin-PIN eingeben";
+        desc.innerHTML = 'Gib deinen Admin-PIN ein, um Slots, Optionen und Mitglieder zu bearbeiten. (Standard-PIN: <strong>1234</strong>)';
+      } else if (mode === "change") {
+        title.textContent = "Neuen Admin-PIN festlegen";
+        desc.textContent = "Gib einen neuen Admin-PIN (mindestens 4 Zeichen) ein:";
+      }
+
+      modal.classList.remove("hidden");
+      input.focus();
+    }
+
+    function closePinModal() {
+      modalMode = null;
+      document.getElementById("pinModal").classList.add("hidden");
+    }
+
+    function getAllMemberNames() {
+      return state.members.map(m => m.name);
+    }
+
+    function getAssignedSlotsForPlayer(queryName) {
+      const q = (queryName || "").trim().toLowerCase();
+      if (!q) return [];
+      const matches = [];
+
+      state.posten.forEach(p => {
+        if ((p.player || "").toLowerCase().includes(q)) {
+          matches.push(`${p.player} - ${p.id}, Slot 1`);
+        }
+      });
+
+      const scanGroupList = (items) => {
+        items.forEach(item => {
+          item.groups.forEach(g => {
+            g.slots.forEach((slotPlayer, idx) => {
+              if ((slotPlayer || "").toLowerCase().includes(q)) {
+                matches.push(`${slotPlayer} - ${item.shortName || item.name}, ${g.shortGroup || g.name}, Slot ${idx + 1}`);
+              }
+            });
+          });
+        });
+      };
+
+      scanGroupList(state.magicTowers);
+      scanGroupList(state.defenseTowers);
+      scanGroupList(state.manaShrines);
+
+      state.castleGroups.forEach(cg => {
+        cg.slots.forEach((slotPlayer, idx) => {
+          if ((slotPlayer || "").toLowerCase().includes(q)) {
+            matches.push(`${slotPlayer} - Hochburg, ${cg.name}, Slot ${idx + 1}`);
+          }
+        });
+      });
+
+      return matches;
+    }
+
+    function renderSlotControl(selectedValue, onChange) {
+      if (!isAdmin) {
+        const div = document.createElement("div");
+        div.className = "readonly-slot-value" + (selectedValue ? "" : " free");
+        div.textContent = selectedValue || "— Frei —";
+        return div;
+      }
+
+      const select = document.createElement("select");
+      const emptyOpt = document.createElement("option");
+      emptyOpt.value = "";
+      emptyOpt.textContent = "— Frei —";
+      select.appendChild(emptyOpt);
+
+      const names = getAllMemberNames();
+      if (selectedValue && !names.includes(selectedValue)) {
+        const customOpt = document.createElement("option");
+        customOpt.value = selectedValue;
+        customOpt.textContent = `${selectedValue} (nicht in Liste)`;
+        select.appendChild(customOpt);
+      }
+
+      names.forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        select.appendChild(opt);
+      });
+
+      select.value = selectedValue || "";
+      select.addEventListener("change", () => onChange(select.value));
+      return select;
+    }
+
+    function matchesSearch(text, filter) {
+      if (!filter) return true;
+      return text.toLowerCase().includes(filter.toLowerCase());
+    }
+
+    function renderPosten(filter) {
+      const grid = document.getElementById("postenGrid");
+      grid.innerHTML = "";
+      state.posten.forEach((p, idx) => {
+        const combined = `${p.id} ${p.player || ""}`;
+        if (!matchesSearch(combined, filter)) return;
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-header">
+            <span class="card-title">${p.id}</span>
+            <span class="badge">1 Slot</span>
+          </div>
+        `;
+        const row = document.createElement("div");
+        row.className = "slot-row";
+        const lbl = document.createElement("span");
+        lbl.className = "slot-label";
+        lbl.textContent = "Slot 1:";
+        const ctrl = renderSlotControl(p.player, val => {
+          state.posten[idx].player = val;
+          saveState();
+        });
+        row.appendChild(lbl);
+        row.appendChild(ctrl);
+        card.appendChild(row);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderGroupedSection(items, sectionKey, containerId, filter) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      items.forEach((item, itemIdx) => {
+        const flatText = `${item.name} ` + item.groups.map(g => `${g.name} ${g.slots.join(" ")}`).join(" ");
+        if (!matchesSearch(flatText, filter)) return;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-header">
+            <span class="card-title">${item.name}</span>
+            <span class="badge">${item.groups.length} Gruppen</span>
+          </div>
+        `;
+
+        item.groups.forEach((g, gIdx) => {
+          const box = document.createElement("div");
+          box.className = "group-box";
+          const gTitle = document.createElement("div");
+          gTitle.className = "group-title";
+          gTitle.textContent = g.name;
+          box.appendChild(gTitle);
+
+          g.slots.forEach((slotVal, sIdx) => {
+            const row = document.createElement("div");
+            row.className = "slot-row";
+            const lbl = document.createElement("span");
+            lbl.className = "slot-label";
+            lbl.textContent = `Slot ${sIdx + 1}:`;
+            const ctrl = renderSlotControl(slotVal, val => {
+              state[sectionKey][itemIdx].groups[gIdx].slots[sIdx] = val;
+              saveState();
+            });
+            row.appendChild(lbl);
+            row.appendChild(ctrl);
+            box.appendChild(row);
+          });
+
+          card.appendChild(box);
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    function renderCastle(filter) {
+      const container = document.getElementById("castleGrid");
+      container.innerHTML = "";
+      state.castleGroups.forEach((cg, cgIdx) => {
+        const flatText = `${cg.name} ${cg.slots.join(" ")}`;
+        if (!matchesSearch(flatText, filter)) return;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-header">
+            <span class="card-title">${cg.name}</span>
+            <span class="badge">3 Slots</span>
+          </div>
+        `;
+        cg.slots.forEach((slotVal, sIdx) => {
+          const row = document.createElement("div");
+          row.className = "slot-row";
+          const lbl = document.createElement("span");
+          lbl.className = "slot-label";
+          lbl.textContent = `Slot ${sIdx + 1}:`;
+          const ctrl = renderSlotControl(slotVal, val => {
+            state.castleGroups[cgIdx].slots[sIdx] = val;
+            saveState();
+          });
+          row.appendChild(lbl);
+          row.appendChild(ctrl);
+          card.appendChild(row);
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function renderYesNoCell(value, onChange) {
+      const v = value === "Ja" ? "Ja" : "Nein";
+      if (!isAdmin) {
+        const span = document.createElement("span");
+        span.className = "status-pill " + (v === "Ja" ? "status-yes" : "status-no");
+        span.textContent = v;
+        return span;
+      }
+      const sel = document.createElement("select");
+      sel.innerHTML = `<option value="Nein">Nein</option><option value="Ja">Ja</option>`;
+      sel.value = v;
+      sel.addEventListener("change", () => onChange(sel.value));
+      return sel;
+    }
+
+    function renderMembersTable(filter) {
+      const tbody = document.getElementById("membersTableBody");
+      const datalist = document.getElementById("memberDatalist");
+      tbody.innerHTML = "";
+      datalist.innerHTML = "";
+
+      state.members.forEach((m, idx) => {
+        const opt = document.createElement("option");
+        opt.value = m.name;
+        datalist.appendChild(opt);
+
+        const assigned = getAssignedSlotsForPlayer(m.name);
+        const searchBlob = `${m.name} ${m.level} ${m.fourthTeam} ${m.reserveTeam} ${assigned.join(" ")}`;
+        if (!matchesSearch(searchBlob, filter)) return;
+
+        const tr = document.createElement("tr");
+
+        const tdName = document.createElement("td");
+        tdName.innerHTML = `<strong>${m.name}</strong>`;
+
+        const tdLevel = document.createElement("td");
+        tdLevel.textContent = m.level;
+
+        const tdFourth = document.createElement("td");
+        tdFourth.appendChild(renderYesNoCell(m.fourthTeam, val => {
+          state.members[idx].fourthTeam = val;
+          saveState();
+        }));
+
+        const tdReserve = document.createElement("td");
+        tdReserve.appendChild(renderYesNoCell(m.reserveTeam, val => {
+          state.members[idx].reserveTeam = val;
+          saveState();
+        }));
+
+        const tdSlots = document.createElement("td");
+        tdSlots.textContent = assigned.length ? `${assigned.length} Slot(s)` : "Keine";
+
+        tr.appendChild(tdName);
+        tr.appendChild(tdLevel);
+        tr.appendChild(tdFourth);
+        tr.appendChild(tdReserve);
+        tr.appendChild(tdSlots);
+
+        if (isAdmin) {
+          const tdAction = document.createElement("td");
+          const delBtn = document.createElement("button");
+          delBtn.className = "danger small";
+          delBtn.textContent = "Entfernen";
+          delBtn.addEventListener("click", () => {
+            state.members.splice(idx, 1);
+            saveState();
+          });
+          tdAction.appendChild(delBtn);
+          tr.appendChild(tdAction);
+        }
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderPlayerSlotLookup() {
+      const inputVal = document.getElementById("playerSlotInput").value.trim();
+      const out = document.getElementById("playerSlotOutput");
+      if (!inputVal) {
+        out.innerHTML = `<span class="muted">Gib einen Spielernamen ein, um alle zugewiesenen Slots zu sehen (z. B. <em>SerBerster - Magieturm 1, Gruppe 2, Slot 3</em>).</span>`;
+        return;
+      }
+      const hits = getAssignedSlotsForPlayer(inputVal);
+      if (!hits.length) {
+        out.innerHTML = `<strong>${inputVal}</strong>: Keine zugewiesenen Slots gefunden.`;
+        return;
+      }
+      out.innerHTML = `<strong>Gefundene Slots für "${inputVal}":</strong><ul>` + hits.map(h => `<li>${h}</li>`).join("") + `</ul>`;
+    }
+
+    function renderAll() {
+      updateAdminChrome();
+      const filter = document.getElementById("globalSearch").value.trim();
+      renderPosten(filter);
+      renderGroupedSection(state.magicTowers, "magicTowers", "magicTowersGrid", filter);
+      renderGroupedSection(state.defenseTowers, "defenseTowers", "defenseTowersGrid", filter);
+      renderGroupedSection(state.manaShrines, "manaShrines", "manaShrinesGrid", filter);
+      renderCastle(filter);
+      renderMembersTable(filter);
+      renderPlayerSlotLookup();
+    }
+
+    document.getElementById("adminAuthBtn").addEventListener("click", () => openPinModal("login"));
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
+      isAdmin = false;
+      renderAll();
+    });
+    document.getElementById("changePinBtn").addEventListener("click", () => {
+      if (!isAdmin) return;
+      openPinModal("change");
+    });
+
+    document.getElementById("pinCancelBtn").addEventListener("click", closePinModal);
+    document.getElementById("pinConfirmBtn").addEventListener("click", () => {
+      const val = document.getElementById("pinInput").value.trim();
+      const err = document.getElementById("pinError");
+
+      if (modalMode === "login") {
+        if (val === getStoredPin()) {
+          isAdmin = true;
+          closePinModal();
+          renderAll();
+        } else {
+          err.textContent = "Falscher PIN.";
+          err.classList.remove("hidden");
+        }
+      } else if (modalMode === "change") {
+        if (val.length < 4) {
+          err.textContent = "Bitte mindestens 4 Zeichen eingeben.";
+          err.classList.remove("hidden");
+          return;
+        }
+        setStoredPin(val);
+        closePinModal();
+      }
+    });
+
+    document.getElementById("pinInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("pinConfirmBtn").click();
+      }
+    });
+
+    document.getElementById("globalSearch").addEventListener("input", renderAll);
+    document.getElementById("playerSlotBtn").addEventListener("click", renderPlayerSlotLookup);
+    document.getElementById("playerSlotInput").addEventListener("input", renderPlayerSlotLookup);
+
+    document.getElementById("addMemberForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const name = document.getElementById("newMemberName").value.trim();
+      const level = parseInt(document.getElementById("newMemberLevel").value, 10) || 1;
+      const fourthTeam = document.getElementById("newMemberFourthTeam").value;
+      const reserveTeam = document.getElementById("newMemberReserveTeam").value;
+      if (!name) return;
+      state.members.push({ name, level, fourthTeam, reserveTeam });
+      document.getElementById("newMemberName").value = "";
+      saveState();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById("tab-defense").classList.toggle("hidden", tab !== "defense");
+        document.getElementById("tab-members").classList.toggle("hidden", tab !== "members");
+      });
+    });
+
+    document.getElementById("resetDataBtn").addEventListener("click", () => {
+      if (!isAdmin) return;
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      if (!isAdmin) return;
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "clan-aufstellung.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
