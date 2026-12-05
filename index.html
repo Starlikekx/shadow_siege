@@ -938,6 +938,38 @@
       return matches;
     }
 
+    function countExactAssignedSlots(exactName) {
+      const target = (exactName || "").trim().toLowerCase();
+      if (!target) return 0;
+      let count = 0;
+
+      state.posten.forEach(p => {
+        if ((p.player || "").trim().toLowerCase() === target) count += 1;
+      });
+
+      const scanGroupList = (items) => {
+        items.forEach(item => {
+          item.groups.forEach(g => {
+            g.slots.forEach(slotPlayer => {
+              if ((slotPlayer || "").trim().toLowerCase() === target) count += 1;
+            });
+          });
+        });
+      };
+
+      scanGroupList(state.magicTowers);
+      scanGroupList(state.defenseTowers);
+      scanGroupList(state.manaShrines);
+
+      state.castleGroups.forEach(cg => {
+        cg.slots.forEach(slotPlayer => {
+          if ((slotPlayer || "").trim().toLowerCase() === target) count += 1;
+        });
+      });
+
+      return count;
+    }
+
     function renderSlotControl(selectedValue, onChange) {
       if (!isAdmin) {
         const div = document.createElement("div");
@@ -956,14 +988,16 @@
       if (selectedValue && !names.includes(selectedValue)) {
         const customOpt = document.createElement("option");
         customOpt.value = selectedValue;
-        customOpt.textContent = `${selectedValue} (nicht in Liste)`;
+        const customCount = countExactAssignedSlots(selectedValue);
+        customOpt.textContent = `${selectedValue} (${customCount}) [nicht in Liste]`;
         select.appendChild(customOpt);
       }
 
       names.forEach(name => {
         const opt = document.createElement("option");
         opt.value = name;
-        opt.textContent = name;
+        const slotCount = countExactAssignedSlots(name);
+        opt.textContent = `${name} (${slotCount})`;
         select.appendChild(opt);
       });
 
