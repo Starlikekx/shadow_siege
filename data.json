@@ -179,6 +179,12 @@
       "level": 54,
       "fourthTeam": "Ja",
       "reserveTeam": "Nein"
+    },
+    {
+      "name": "NICHT-EXISTENT",
+      "level": 69,
+      "fourthTeam": "Nein",
+      "reserveTeam": "Nein"
     }
   ],
   "posten": [
@@ -539,7 +545,7 @@
       "name": "H-Burg Gruppe 01",
       "slots": [
         "strain 19",
-        "",
+        "DEGOLI",
         "Mortican"
       ]
     },
@@ -547,22 +553,22 @@
       "name": "H-Burg Gruppe 02",
       "slots": [
         "NachtSchwinge",
-        "Elidas1989",
+        "DEGOLI",
         "SirBerster"
       ]
     },
     {
       "name": "H-Burg Gruppe 03",
       "slots": [
-        "Ganschi",
-        "",
+        "DEGOLI",
+        "DEGOLI",
         "BRM80"
       ]
     },
     {
       "name": "H-Burg Gruppe 04",
       "slots": [
-        "",
+        "Elidas1989",
         "BRM80",
         "Starlikekx"
       ]
@@ -570,7 +576,7 @@
     {
       "name": "H-Burg Gruppe 05",
       "slots": [
-        "",
+        "Venomous Diva",
         "Vallbrand",
         "Malapropos"
       ]
@@ -578,7 +584,7 @@
     {
       "name": "H-Burg Gruppe 06",
       "slots": [
-        "",
+        "GonFreecs92",
         "--Aryama--",
         ""
       ]
@@ -586,7 +592,7 @@
     {
       "name": "H-Burg Gruppe 07",
       "slots": [
-        "",
+        "Tungil",
         "Blechmann",
         "Malapropos"
       ]
