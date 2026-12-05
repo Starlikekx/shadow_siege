@@ -191,6 +191,12 @@
       "level": 100,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
+    },
+    {
+      "name": "Mit Bedingungen besetzen",
+      "level": 100,
+      "fourthTeam": "Nein",
+      "reserveTeam": "Nein"
     }
   ],
   "posten": [
@@ -240,7 +246,7 @@
     },
     {
       "id": "Posten 12",
-      "player": "BITTE BESETZEN"
+      "player": "Mit Bedingungen besetzen"
     },
     {
       "id": "Posten 13",
