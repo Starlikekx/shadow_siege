@@ -232,7 +232,7 @@
     },
     {
       "id": "Posten 10",
-      "player": "BITTE BESETZEN"
+      "player": "DarkEpic"
     },
     {
       "id": "Posten 11",
@@ -285,7 +285,7 @@
           "name": "Gruppe 02",
           "shortGroup": "Gruppe 2",
           "slots": [
-            "",
+            "Taigalnomata",
             "",
             ""
           ]
@@ -334,7 +334,7 @@
           "shortGroup": "Gruppe 2",
           "slots": [
             "Tungil",
-            "",
+            "DarkEpic",
             ""
           ]
         }
@@ -357,7 +357,7 @@
           "name": "Gruppe 02",
           "shortGroup": "Gruppe 2",
           "slots": [
-            "",
+            "DarkEpic",
             "",
             ""
           ]
@@ -383,8 +383,8 @@
           "name": "Gruppe 02",
           "shortGroup": "Gruppe 2",
           "slots": [
-            "",
-            "",
+            "ShadowReaper",
+            "Verena Rae",
             ""
           ]
         }
@@ -408,7 +408,7 @@
           "shortGroup": "Gruppe 2",
           "slots": [
             "Mortican",
-            "",
+            "Venomous Diva",
             ""
           ]
         }
@@ -432,7 +432,7 @@
           "shortGroup": "Gruppe 2",
           "slots": [
             "Arthuuuz",
-            "",
+            "Verena Rae",
             ""
           ]
         }
