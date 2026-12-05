@@ -185,6 +185,12 @@
       "level": 69,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
+    },
+    {
+      "name": "FREIHALTEN",
+      "level": 100,
+      "fourthTeam": "Nein",
+      "reserveTeam": "Nein"
     }
   ],
   "posten": [
