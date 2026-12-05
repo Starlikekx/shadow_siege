@@ -1,0 +1,159 @@
+{
+  "members": [
+    { "name": "Milas Obscurus", "level": 100, "fourthTeam": "Ja", "reserveTeam": "Nein" },
+    { "name": "χάος - Nataraya", "level": 100, "fourthTeam": "Ja", "reserveTeam": "Nein" },
+    { "name": "Ganschi", "level": 88, "fourthTeam": "Nein", "reserveTeam": "Nein" },
+    { "name": "NachtSchwinge", "level": 100, "fourthTeam": "Nein", "reserveTeam": "Nein" },
+    { "name": "--Aryama--", "level": 100, "fourthTeam": "Ja", "reserveTeam": "Nein" },
+    { "name": "Blechmann", "level": 89, "fourthTeam": "Nein", "reserveTeam": "Nein" },
+    { "name": "Tungil", "level": 80, "fourthTeam": "Nein", "reserveTeam": "Nein" },
+    { "name": "ShadowKing2nd", "level": 71, "fourthTeam": "Nein", "reserveTeam": "Nein" },
+    { "name": "Arthuuuz", "level": 59, "fourthTeam": "Nein", "reserveTeam": "Nein" },
+    { "name": "Mortican", "level": 100, "fourthTeam": "Ja", "reserveTeam": "Nein" },
+    { "name": "BRM80", "level": 100, "fourthTeam": "Ja", "reserveTeam": "Nein" },
+    { "name": "Kazoi", "level": 100, "fourthTeam": "Nein", "reserveTeam": "Nein" },
+    { "name": "Abraka_dabra", "level": 100, "fourthTeam": "Ja", "reserveTeam": "Nein" },
+    { "name": "Malapropos", "level": 100, "fourthTeam": "Ja", "reserveTeam": "Nein" },
+    { "name": "Vallbrand", "level": 100, "fourthTeam": "Ja", "reserveTeam": "Nein" },
+    { "name": "Starlikekx", "level": 100, "fourthTeam": "Ja", "reserveTeam": "Nein" },
+    { "name": "Albaner19996", "level": 87, "fourthTeam": "Nein", "reserveTeam": "Nein" },
+    { "name": "GonFreecs92", "level": 100, "fourthTeam": "Nein", "reserveTeam": "Nein" },
+    { "name": "Elidas1989", "level": 89, "fourthTeam": "Nein", "reserveTeam": "Nein" },
+    { "name": "h3adhunt3rz", "level": 99, "fourthTeam": "Nein", "reserveTeam": "Nein" },
+    { "name": "SirBerster", "level": 88, "fourthTeam": "Ja", "reserveTeam": "Nein" },
+    { "name": "TOX_Snowflake", "level": 91, "fourthTeam": "Nein", "reserveTeam": "Nein" },
+    { "name": "Yell Over", "level": 89, "fourthTeam": "Nein", "reserveTeam": "Nein" },
+    { "name": "strain 19", "level": 77, "fourthTeam": "Nein", "reserveTeam": "Nein" },
+    { "name": "Rick2601", "level": 88, "fourthTeam": "Nein", "reserveTeam": "Nein" },
+    { "name": ".Meatball", "level": 100, "fourthTeam": "Ja", "reserveTeam": "Nein" },
+    { "name": "Meatball", "level": 100, "fourthTeam": "Ja", "reserveTeam": "Nein" },
+    { "name": "Djangq", "level": 100, "fourthTeam": "Ja", "reserveTeam": "Nein" },
+    { "name": "Exxo", "level": 100, "fourthTeam": "Ja", "reserveTeam": "Nein" }
+  ],
+  "posten": [
+    { "id": "Posten 01", "player": "Ganschi" },
+    { "id": "Posten 02", "player": "Arthuuuz" },
+    { "id": "Posten 03", "player": "Arthuuuz" },
+    { "id": "Posten 04", "player": "strain 19" },
+    { "id": "Posten 05", "player": "Arthuuuz" },
+    { "id": "Posten 06", "player": "χάος - Nataraya" },
+    { "id": "Posten 07", "player": "Abraka_dabra" },
+    { "id": "Posten 08", "player": "SirBerster" },
+    { "id": "Posten 09", "player": "Elidas1989" },
+    { "id": "Posten 10", "player": "Miles Obscurus" },
+    { "id": "Posten 11", "player": "--Aryama--" },
+    { "id": "Posten 12", "player": "Meatball" },
+    { "id": "Posten 13", "player": "Kazoi" },
+    { "id": "Posten 14", "player": "Blechmann" },
+    { "id": "Posten 15", "player": "Malapropos" },
+    { "id": "Posten 16", "player": "ShadowKing2nd" },
+    { "id": "Posten 17", "player": "Albaner19996" },
+    { "id": "Posten 18", "player": "h3adhunt3rz" }
+  ],
+  "magicTowers": [
+    {
+      "name": "Magieturm 01 (rechts)",
+      "shortName": "Magieturm 1",
+      "groups": [
+        { "name": "Gruppe 01", "shortGroup": "Gruppe 1", "slots": ["Abraka_dabra", "--Aryama--", ""] },
+        { "name": "Gruppe 02", "shortGroup": "Gruppe 2", "slots": ["", "", ""] }
+      ]
+    },
+    {
+      "name": "Magieturm 02 (links)",
+      "shortName": "Magieturm 2",
+      "groups": [
+        { "name": "Gruppe 01", "shortGroup": "Gruppe 1", "slots": ["Ganschi", "Elidas1989", "Tungil"] },
+        { "name": "Gruppe 02", "shortGroup": "Gruppe 2", "slots": ["Vallbrand", "", ""] }
+      ]
+    },
+    {
+      "name": "Magieturm 03 (links)",
+      "shortName": "Magieturm 3",
+      "groups": [
+        { "name": "Gruppe 01", "shortGroup": "Gruppe 1", "slots": ["Albaner19996", "Mortican", "Rick2601"] },
+        { "name": "Gruppe 02", "shortGroup": "Gruppe 2", "slots": ["Tungil", "", ""] }
+      ]
+    },
+    {
+      "name": "Magieturm 04 (mitte)",
+      "shortName": "Magieturm 4",
+      "groups": [
+        { "name": "Gruppe 01", "shortGroup": "Gruppe 1", "slots": ["Kazoi", "SirBerster", "Vallbrand"] },
+        { "name": "Gruppe 02", "shortGroup": "Gruppe 2", "slots": ["Djangq", "", ""] }
+      ]
+    }
+  ],
+  "defenseTowers": [
+    {
+      "name": "Defensivturm 01 (rechts)",
+      "shortName": "Defensivturm 1",
+      "groups": [
+        { "name": "Gruppe 01", "shortGroup": "Gruppe 1", "slots": ["Abraka_dabra", "Yell Over", "BRM80"] },
+        { "name": "Gruppe 02", "shortGroup": "Gruppe 2", "slots": ["", "", ""] }
+      ]
+    },
+    {
+      "name": "Defensivturm 02 (links)",
+      "shortName": "Defensivturm 2",
+      "groups": [
+        { "name": "Gruppe 01", "shortGroup": "Gruppe 1", "slots": ["GonFreecs92", "Yell Over", "Tungil"] },
+        { "name": "Gruppe 02", "shortGroup": "Gruppe 2", "slots": ["Mortican", "", ""] }
+      ]
+    },
+    {
+      "name": "Defensivturm 03 (mitte)",
+      "shortName": "Defensivturm 3",
+      "groups": [
+        { "name": "Gruppe 01", "shortGroup": "Gruppe 1", "slots": ["ShadowKing2nd", "Meatball", "TOX_Snowflake"] },
+        { "name": "Gruppe 02", "shortGroup": "Gruppe 2", "slots": ["", "", ""] }
+      ]
+    },
+    {
+      "name": "Defensivturm 04 (rechts)",
+      "shortName": "Defensivturm 4",
+      "groups": [
+        { "name": "Gruppe 01", "shortGroup": "Gruppe 1", "slots": ["Mortican", "--Aryama--", "χάος - Nataraya"] },
+        { "name": "Gruppe 02", "shortGroup": "Gruppe 2", "slots": ["ShadowKing2nd", "Starlikekx", ""] }
+      ]
+    },
+    {
+      "name": "Defensivturm 05 (links)",
+      "shortName": "Defensivturm 5",
+      "groups": [
+        { "name": "Gruppe 01", "shortGroup": "Gruppe 1", "slots": ["TOX_Snowflake", "Djangq", "Miles Obscurus"] },
+        { "name": "Gruppe 02", "shortGroup": "Gruppe 2", "slots": ["Blechmann", "Starlikekx", "Malapropos"] }
+      ]
+    }
+  ],
+  "manaShrines": [
+    {
+      "name": "Mana-Schrein 01 (rechts)",
+      "shortName": "Mana-Schrein 1",
+      "groups": [
+        { "name": "Gruppe 01", "shortGroup": "Gruppe 1", "slots": ["strain 19", "GonFreecs92", "Rick2601"] },
+        { "name": "Gruppe 02", "shortGroup": "Gruppe 2", "slots": ["NachtSchwinge", "h3adhunt3rz", "Yell Over"] }
+      ]
+    },
+    {
+      "name": "Mana-Schrein 02 (links)",
+      "shortName": "Mana-Schrein 2",
+      "groups": [
+        { "name": "Gruppe 01", "shortGroup": "Gruppe 1", "slots": ["h3adhunt3rz", "BRM80", "Kazoi"] },
+        { "name": "Gruppe 02", "shortGroup": "Gruppe 2", "slots": ["Vallbrand", "Rick2601", "GonFreecs92"] },
+        { "name": "Gruppe 03", "shortGroup": "Gruppe 3", "slots": ["Abraka_dabra", "", ""] }
+      ]
+    }
+  ],
+  "castleGroups": [
+    { "name": "H-Burg Gruppe 01", "slots": ["strain 19", "χάος - Nataraya", "Mortican"] },
+    { "name": "H-Burg Gruppe 02", "slots": ["NachtSchwinge", "Elidas1989", "SirBerster"] },
+    { "name": "H-Burg Gruppe 03", "slots": ["Ganschi", "Djangq", "BRM80"] },
+    { "name": "H-Burg Gruppe 04", "slots": ["Meatball", "BRM80", "Starlikekx"] },
+    { "name": "H-Burg Gruppe 05", "slots": ["Miles Obscurus", "Vallbrand", "Malapropos"] },
+    { "name": "H-Burg Gruppe 06", "slots": ["Djangq", "--Aryama--", "χάος - Nataraya"] },
+    { "name": "H-Burg Gruppe 07", "slots": ["Miles Obscurus", "Blechmann", "Malapropos"] },
+    { "name": "H-Burg Gruppe 08", "slots": ["NachtSchwinge", "Meatball", "SirBerster"] },
+    { "name": "H-Burg Gruppe 09", "slots": ["Starlikekx", "", ""] }
+  ]
+}
