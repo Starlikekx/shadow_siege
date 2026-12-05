@@ -9,7 +9,7 @@
     {
       "name": "NachtSchwinge",
       "level": 100,
-      "fourthTeam": "Nein",
+      "fourthTeam": "Ja",
       "reserveTeam": "Nein"
     },
     {
@@ -158,7 +158,7 @@
     },
     {
       "id": "Posten 05",
-      "player": "Arthuuuz"
+      "player": ""
     },
     {
       "id": "Posten 06",
@@ -182,7 +182,7 @@
     },
     {
       "id": "Posten 11",
-      "player": "--Aryama--"
+      "player": "SirBerster"
     },
     {
       "id": "Posten 12",
@@ -206,7 +206,7 @@
     },
     {
       "id": "Posten 17",
-      "player": "Albaner19996"
+      "player": ""
     },
     {
       "id": "Posten 18",
@@ -377,7 +377,7 @@
           "name": "Gruppe 02",
           "shortGroup": "Gruppe 2",
           "slots": [
-            "",
+            "Arthuuuz",
             "",
             ""
           ]
