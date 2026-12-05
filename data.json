@@ -143,6 +143,36 @@
       "level": 1,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
+    },
+    {
+      "name": "DarkEpic",
+      "level": 86,
+      "fourthTeam": "Nein",
+      "reserveTeam": "Nein"
+    },
+    {
+      "name": "Verena Rae",
+      "level": 100,
+      "fourthTeam": "Ja",
+      "reserveTeam": "Nein"
+    },
+    {
+      "name": "ShadowReaper",
+      "level": 79,
+      "fourthTeam": "Nein",
+      "reserveTeam": "Nein"
+    },
+    {
+      "name": "Taigalnomata",
+      "level": 45,
+      "fourthTeam": "Nein",
+      "reserveTeam": "Nein"
+    },
+    {
+      "name": "Venomous Diva",
+      "level": 55,
+      "fourthTeam": "Nein",
+      "reserveTeam": "Nein"
     }
   ],
   "posten": [
@@ -176,7 +206,7 @@
     },
     {
       "id": "Posten 08",
-      "player": "SirBerster"
+      "player": "--Aryama--"
     },
     {
       "id": "Posten 09",
