@@ -137,6 +137,12 @@
       "level": 88,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
+    },
+    {
+      "name": "BITTE BESETZEN",
+      "level": 1,
+      "fourthTeam": "Nein",
+      "reserveTeam": "Nein"
     }
   ],
   "posten": [
