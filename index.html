@@ -692,9 +692,6 @@
         { name: "Taigalnomata", fourthTeam: "Nein", reserveTeam: "Nein" },
         { name: "Venomous Diva", fourthTeam: "Nein", reserveTeam: "Nein" },
         { name: "DEGOLI", fourthTeam: "Ja", reserveTeam: "Nein" },
-        { name: "NICHT-EXISTENT", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "FREIHALTEN", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "Mit Bedingungen besetzen", fourthTeam: "Nein", reserveTeam: "Nein" }
       ],
       posten: [
         { id: "Posten 01", player: "Ganschi" },
@@ -1414,7 +1411,7 @@
         const s1 = formatSlotDisplayText(p.player);
         rows.push({
           area: "Posten",
-          label: hasConditions ? `${p.id} (Nur mit Bedingungen)` : p.id,
+          label: hasConditions ? `${p.id} (Bevorzugt mit Bedingungen)` : p.id,
           slots: [
             { text: s1, isFree: isFreeSlotValue(p.player) },
             { text: "—", isFree: false },
