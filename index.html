@@ -199,6 +199,12 @@
       font-size: 0.92rem;
     }
 
+    select.slot-free-select {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.48);
+      color: #fecaca;
+    }
+
     button {
       background: var(--accent);
       color: #fff;
@@ -252,24 +258,25 @@
       padding: 14px;
     }
 
-    .card.posten-empty {
-      background: rgba(239, 68, 68, 0.11);
-      border-color: rgba(239, 68, 68, 0.34);
-    }
-
-    .card.posten-empty .readonly-slot-value.free {
-      background: rgba(239, 68, 68, 0.08);
-      border-color: rgba(239, 68, 68, 0.28);
-      color: #fca5a5;
+    .card.posten-conditions {
+      border-color: rgba(245, 158, 11, 0.45);
     }
 
     .card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 10px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .card-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
 
     .card-title {
@@ -284,6 +291,14 @@
       background: var(--surface-2);
       color: var(--muted);
       border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .badge.conditions {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.45);
+      font-weight: 600;
     }
 
     .group-box {
@@ -328,15 +343,15 @@
       color: var(--text);
     }
 
-    .readonly-slot-value.free {
-      color: var(--muted);
-      font-style: italic;
+    .readonly-slot-value.free,
+    .readonly-slot-value.reserved-rt {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.46);
+      color: #fca5a5;
     }
 
-    .readonly-slot-value.reserved-rt {
-      color: #fcd34d;
-      background: rgba(245, 158, 11, 0.09);
-      border-color: rgba(245, 158, 11, 0.32);
+    .readonly-slot-value.free {
+      font-style: italic;
     }
 
     .player-lookup-result {
@@ -379,6 +394,11 @@
       color: #cfe0ff;
       background: var(--surface-2);
       font-weight: 700;
+    }
+
+    td.free-cell {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
     }
 
     .add-member-form {
@@ -630,9 +650,9 @@
     const DEFAULT_PIN = "1234";
 
     const TOTAL_POSSIBLE_TEAMS = 94;
-    const BEDINGUNGEN_LABEL = "Bedingungen";
+    const FREE_LABEL = "Frei";
     const FREE_FOR_RT_LABEL = "Frei für Reserveteam";
-    const BEDINGUNGEN_POSTEN_IDS = new Set([
+    const CONDITIONS_POSTEN_IDS = new Set([
       "Posten 10",
       "Posten 11",
       "Posten 12",
@@ -686,12 +706,12 @@
         { id: "Posten 07", player: "Abraka_dabra" },
         { id: "Posten 08", player: "--Aryama--" },
         { id: "Posten 09", player: "Elidas1989" },
-        { id: "Posten 10", player: "Bedingungen" },
-        { id: "Posten 11", player: "Bedingungen" },
-        { id: "Posten 12", player: "Bedingungen" },
+        { id: "Posten 10", player: "DarkEpic" },
+        { id: "Posten 11", player: "SirBerster" },
+        { id: "Posten 12", player: "Mit Bedingungen besetzen" },
         { id: "Posten 13", player: "Kazoi" },
-        { id: "Posten 14", player: "Bedingungen" },
-        { id: "Posten 15", player: "Bedingungen" },
+        { id: "Posten 14", player: "Blechmann" },
+        { id: "Posten 15", player: "Malapropos" },
         { id: "Posten 16", player: "ShadowKing2nd" },
         { id: "Posten 17", player: "ShadowReaper" },
         { id: "Posten 18", player: "h3adhunt3rz" }
@@ -804,15 +824,6 @@
       ]
     };
 
-    function applyFixedPostenConditions(targetState) {
-      if (!targetState || !Array.isArray(targetState.posten)) return;
-      targetState.posten.forEach(p => {
-        if (BEDINGUNGEN_POSTEN_IDS.has(p.id)) {
-          p.player = BEDINGUNGEN_LABEL;
-        }
-      });
-    }
-
     function normalizeLoadedState(rawState) {
       const normalized = rawState && typeof rawState === "object" ? rawState : structuredClone(FALLBACK_STATE);
       if (!Array.isArray(normalized.members)) normalized.members = [];
@@ -821,7 +832,6 @@
         m.reserveTeam = m.reserveTeam === "Ja" ? "Ja" : "Nein";
         m.fourthTeam = m.fourthTeam === "Ja" ? "Ja" : "Nein";
       });
-      applyFixedPostenConditions(normalized);
       return normalized;
     }
 
@@ -873,9 +883,19 @@
       return new TextDecoder().decode(bytes);
     }
 
+    function isFreeSlotValue(val) {
+      const lower = (val || "").trim().toLowerCase();
+      return (
+        lower === "" ||
+        lower === "frei" ||
+        lower === "frei für reserveteam" ||
+        lower === FREE_LABEL.toLowerCase() ||
+        lower === FREE_FOR_RT_LABEL.toLowerCase()
+      );
+    }
+
     function isPlacedSlotValue(val) {
-      const trimmed = (val || "").trim();
-      return trimmed !== "" && trimmed !== FREE_FOR_RT_LABEL;
+      return !isFreeSlotValue(val);
     }
 
     function countPlacedTeams() {
@@ -1013,7 +1033,6 @@
 
     function markDirty() {
       if (!isAdmin) return;
-      applyFixedPostenConditions(state);
       hasUnsavedChanges = true;
       renderAll();
     }
@@ -1195,51 +1214,49 @@
       });
     }
 
-    function renderSlotControl(selectedValue, onChange, options = {}) {
-      const disabled = Boolean(options.disabled);
-      const lockLabel = options.lockLabel || "";
+    function renderSlotControl(selectedValue, onChange) {
+      const trimmed = (selectedValue || "").trim();
+      const isEmpty = trimmed === "";
+      const isReservedRt = trimmed.toLowerCase() === FREE_FOR_RT_LABEL.toLowerCase();
+      const isFree = isFreeSlotValue(trimmed);
+      const displayText = isEmpty ? FREE_LABEL : trimmed;
 
-      if (!isAdmin || disabled) {
-        const isFree = !selectedValue || selectedValue.trim() === "";
-        const isReservedRt = selectedValue === FREE_FOR_RT_LABEL;
+      if (!isAdmin) {
         const div = document.createElement("div");
         div.className =
           "readonly-slot-value" +
-          (isFree ? " free" : "") +
-          (isReservedRt ? " reserved-rt" : "");
-        div.textContent = isFree ? "— Frei —" : selectedValue;
+          (isEmpty ? " free" : "") +
+          (isReservedRt ? " reserved-rt" : "") +
+          (isFree && !isEmpty && !isReservedRt ? " free" : "");
+        div.textContent = displayText;
         return div;
       }
 
       const select = document.createElement("select");
-      const emptyOpt = document.createElement("option");
-      emptyOpt.value = "";
-      emptyOpt.textContent = "— Frei —";
-      select.appendChild(emptyOpt);
+      if (isFree) {
+        select.classList.add("slot-free-select");
+      }
+
+      const freeOpt = document.createElement("option");
+      freeOpt.value = FREE_LABEL;
+      freeOpt.textContent = FREE_LABEL;
+      select.appendChild(freeOpt);
 
       const rtFreeOpt = document.createElement("option");
       rtFreeOpt.value = FREE_FOR_RT_LABEL;
       rtFreeOpt.textContent = FREE_FOR_RT_LABEL;
       select.appendChild(rtFreeOpt);
 
-      if (lockLabel) {
-        const fixedOpt = document.createElement("option");
-        fixedOpt.value = lockLabel;
-        fixedOpt.textContent = lockLabel;
-        select.appendChild(fixedOpt);
-      }
-
       const names = getAllMemberNames();
       if (
-        selectedValue &&
-        selectedValue !== lockLabel &&
-        selectedValue !== FREE_FOR_RT_LABEL &&
-        !names.includes(selectedValue)
+        trimmed &&
+        !isFree &&
+        !names.includes(trimmed)
       ) {
         const customOpt = document.createElement("option");
-        customOpt.value = selectedValue;
-        const customCount = countExactAssignedSlots(selectedValue);
-        customOpt.textContent = `${selectedValue} (${customCount}) [nicht in Liste]`;
+        customOpt.value = trimmed;
+        const customCount = countExactAssignedSlots(trimmed);
+        customOpt.textContent = `${trimmed} (${customCount}) [nicht in Liste]`;
         select.appendChild(customOpt);
       }
 
@@ -1251,8 +1268,11 @@
         select.appendChild(opt);
       });
 
-      select.value = selectedValue || "";
-      select.addEventListener("change", () => onChange(select.value));
+      select.value = isEmpty ? FREE_LABEL : trimmed;
+      select.addEventListener("change", () => {
+        select.classList.toggle("slot-free-select", isFreeSlotValue(select.value));
+        onChange(select.value);
+      });
       return select;
     }
 
@@ -1265,19 +1285,22 @@
       const grid = document.getElementById("postenGrid");
       grid.innerHTML = "";
       state.posten.forEach((p, idx) => {
-        const isFixed = BEDINGUNGEN_POSTEN_IDS.has(p.id);
-        const currentPlayer = isFixed ? BEDINGUNGEN_LABEL : (p.player || "");
-        const isEmpty = !isFixed && currentPlayer.trim() === "";
+        const hasConditions = CONDITIONS_POSTEN_IDS.has(p.id);
+        const currentPlayer = p.player || "";
+        const isFree = isFreeSlotValue(currentPlayer);
 
-        const combined = `${p.id} ${currentPlayer} ${isEmpty ? "frei leer" : ""}`;
+        const combined = `${p.id} ${currentPlayer} ${hasConditions ? "Bedingungen" : ""} ${isFree ? "frei" : ""}`;
         if (!matchesSearch(combined, filter)) return;
 
         const card = document.createElement("div");
-        card.className = "card" + (isEmpty ? " posten-empty" : "");
+        card.className = "card" + (hasConditions ? " posten-conditions" : "");
         card.innerHTML = `
           <div class="card-header">
-            <span class="card-title">${p.id}</span>
-            <span class="badge">${isFixed ? "Fest" : "1 Slot"}</span>
+            <div class="card-title-wrap">
+              <span class="card-title">${p.id}</span>
+              ${hasConditions ? `<span class="badge conditions">Nur mit Bedingungen</span>` : ""}
+            </div>
+            <span class="badge">1 Slot</span>
           </div>
         `;
         const row = document.createElement("div");
@@ -1285,14 +1308,10 @@
         const lbl = document.createElement("span");
         lbl.className = "slot-label";
         lbl.textContent = "Slot 1:";
-        const ctrl = renderSlotControl(
-          currentPlayer,
-          val => {
-            state.posten[idx].player = val;
-            markDirty();
-          },
-          { disabled: isFixed, lockLabel: BEDINGUNGEN_LABEL }
-        );
+        const ctrl = renderSlotControl(currentPlayer, val => {
+          state.posten[idx].player = val;
+          markDirty();
+        });
         row.appendChild(lbl);
         row.appendChild(ctrl);
         card.appendChild(row);
@@ -1380,8 +1399,9 @@
     }
 
     function formatSlotDisplayText(val) {
-      if (!val || val.trim() === "") return "— Frei —";
-      return val;
+      const trimmed = (val || "").trim();
+      if (!trimmed) return FREE_LABEL;
+      return trimmed;
     }
 
     function renderClassicTable(filter) {
@@ -1390,12 +1410,16 @@
       const rows = [];
 
       state.posten.forEach(p => {
-        const isFixed = BEDINGUNGEN_POSTEN_IDS.has(p.id);
-        const s1 = isFixed ? BEDINGUNGEN_LABEL : formatSlotDisplayText(p.player);
+        const hasConditions = CONDITIONS_POSTEN_IDS.has(p.id);
+        const s1 = formatSlotDisplayText(p.player);
         rows.push({
           area: "Posten",
-          label: p.id,
-          slots: [s1, "—", "—"]
+          label: hasConditions ? `${p.id} (Nur mit Bedingungen)` : p.id,
+          slots: [
+            { text: s1, isFree: isFreeSlotValue(p.player) },
+            { text: "—", isFree: false },
+            { text: "—", isFree: false }
+          ]
         });
       });
 
@@ -1405,11 +1429,10 @@
             rows.push({
               area: areaName,
               label: `${item.name} – ${g.name}`,
-              slots: [
-                formatSlotDisplayText(g.slots[0]),
-                formatSlotDisplayText(g.slots[1]),
-                formatSlotDisplayText(g.slots[2])
-              ]
+              slots: [0, 1, 2].map(i => ({
+                text: formatSlotDisplayText(g.slots[i]),
+                isFree: isFreeSlotValue(g.slots[i])
+              }))
             });
           });
         });
@@ -1423,24 +1446,24 @@
         rows.push({
           area: "Hochburg",
           label: cg.name,
-          slots: [
-            formatSlotDisplayText(cg.slots[0]),
-            formatSlotDisplayText(cg.slots[1]),
-            formatSlotDisplayText(cg.slots[2])
-          ]
+          slots: [0, 1, 2].map(i => ({
+            text: formatSlotDisplayText(cg.slots[i]),
+            isFree: isFreeSlotValue(cg.slots[i])
+          }))
         });
       });
 
       rows.forEach(r => {
-        const textBlob = `${r.area} ${r.label} ${r.slots.join(" ")}`;
+        const slotTexts = r.slots.map(s => s.text);
+        const textBlob = `${r.area} ${r.label} ${slotTexts.join(" ")}`;
         if (!matchesSearch(textBlob, filter)) return;
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>${r.area}</td>
           <td><strong>${r.label}</strong></td>
-          <td>${r.slots[0]}</td>
-          <td>${r.slots[1]}</td>
-          <td>${r.slots[2]}</td>
+          <td class="${r.slots[0].isFree ? "free-cell" : ""}">${r.slots[0].text}</td>
+          <td class="${r.slots[1].isFree ? "free-cell" : ""}">${r.slots[1].text}</td>
+          <td class="${r.slots[2].isFree ? "free-cell" : ""}">${r.slots[2].text}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -1543,7 +1566,6 @@
     }
 
     function renderAll() {
-      applyFixedPostenConditions(state);
       updateTeamCounterBadge();
       updateAdminChrome();
       const filter = document.getElementById("globalSearch").value.trim();
