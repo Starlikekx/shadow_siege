@@ -173,6 +173,12 @@
       "level": 55,
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
+    },
+    {
+      "name": "DEGOLI",
+      "level": 54,
+      "fourthTeam": "Ja",
+      "reserveTeam": "Nein"
     }
   ],
   "posten": [
@@ -214,7 +220,7 @@
     },
     {
       "id": "Posten 10",
-      "player": ""
+      "player": "BITTE BESETZEN"
     },
     {
       "id": "Posten 11",
@@ -222,7 +228,7 @@
     },
     {
       "id": "Posten 12",
-      "player": ""
+      "player": "BITTE BESETZEN"
     },
     {
       "id": "Posten 13",
@@ -242,7 +248,7 @@
     },
     {
       "id": "Posten 17",
-      "player": ""
+      "player": "ShadowReaper"
     },
     {
       "id": "Posten 18",
@@ -452,8 +458,8 @@
           "name": "Gruppe 01",
           "shortGroup": "Gruppe 1",
           "slots": [
-            "",
-            "",
+            "NachtSchwinge",
+            "Verena Rae",
             ""
           ]
         },
