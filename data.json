@@ -331,15 +331,6 @@
             "Yell Over",
             "BRM80"
           ]
-        },
-        {
-          "name": "Gruppe 02",
-          "shortGroup": "Gruppe 2",
-          "slots": [
-            "ShadowReaper",
-            "Verena Rae",
-            ""
-          ]
         }
       ]
     },
@@ -360,9 +351,7 @@
           "name": "Gruppe 02",
           "shortGroup": "Gruppe 2",
           "slots": [
-            "Mortican",
-            "Venomous Diva",
-            ""
+            "Mortican"
           ]
         }
       ]
@@ -384,8 +373,6 @@
           "name": "Gruppe 02",
           "shortGroup": "Gruppe 2",
           "slots": [
-            "Arthuuuz",
-            "Verena Rae",
             ""
           ]
         }
@@ -491,9 +478,7 @@
           "name": "Gruppe 03",
           "shortGroup": "Gruppe 3",
           "slots": [
-            "Abraka_dabra",
-            "Frei",
-            "Frei"
+            "Abraka_dabra"
           ]
         }
       ]
@@ -567,9 +552,7 @@
     {
       "name": "H-Burg Gruppe 09",
       "slots": [
-        "Starlikekx",
-        "Frei",
-        "Frei"
+        "Starlikekx"
       ]
     }
   ],
