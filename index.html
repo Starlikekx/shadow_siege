@@ -466,6 +466,32 @@
       align-items: center;
     }
 
+    .slot-config-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .slot-config-row:last-child {
+      border-bottom: none;
+    }
+
+    .slot-config-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 150px;
+    }
+
+    .slot-config-controls input[type="number"] {
+      width: 72px;
+      text-align: center;
+      padding: 6px 8px;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -555,7 +581,7 @@
         <h1>Clan Belagerungs- &amp; Verteidigungsaufstellung</h1>
         <p>Live-Stand aus GitHub (<code>Starlikekx/shadow_siege/data.json</code>) – für alle Mitglieder synchron</p>
         <div class="status-row">
-          <div id="teamCounterBadge" class="team-counter-pill">Gestellte Teams: 0 / 94</div>
+          <div id="teamCounterBadge" class="team-counter-pill">Gestellte Teams: 0 / 0</div>
           <div id="modeBadge" class="mode-pill view">Nur Lesen (Clan-Ansicht)</div>
           <div id="unsavedBadge" class="mode-pill unsaved hidden">Ungespeicherte Änderungen</div>
           <span id="syncStatusText" class="sync-info">Lade aktuellen Stand...</span>
@@ -563,6 +589,7 @@
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
         <button class="secondary small" id="refreshCloudBtn">Aktualisieren</button>
+        <button class="secondary small" id="copyDiscordListBtn">Discord-Liste kopieren</button>
         <button class="secondary small" id="adminAuthBtn">Admin-Login</button>
         <button class="success small hidden" id="publishGithubBtn">Für alle speichern (GitHub)</button>
         <button class="secondary small hidden" id="tokenSetupBtn">GitHub-Token</button>
@@ -582,9 +609,10 @@
 
       <div class="panel">
         <h2>Meine zugewiesenen Slots suchen</h2>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="playerSlotInput" list="memberDatalist" placeholder="Spielername eingeben (z. B. SirBerster)..." />
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="playerSlotInput" list="memberDatalist" placeholder="Spielername eingeben (z. B. SirBerster)..." style="flex:1; min-width:170px;" />
           <button id="playerSlotBtn" class="small">Anzeigen</button>
+          <button type="button" id="copyPlayerChatBtn" class="secondary small">Für Chat kopieren</button>
         </div>
         <datalist id="memberDatalist"></datalist>
         <div id="playerSlotOutput" class="player-lookup-result">
@@ -597,6 +625,7 @@
       <button class="tab-btn active" data-tab="defense">Aufstellung (Posten, Türme &amp; Burg)</button>
       <button class="tab-btn" data-tab="classicTable">Tabellenansicht (Altes Schema)</button>
       <button class="tab-btn" data-tab="members">Mitglieder &amp; Optionen</button>
+      <button class="tab-btn" data-tab="slotManager">Slots &amp; Gruppen verwalten</button>
     </div>
 
     <!-- TAB 1: AUFSTELLUNG -->
@@ -694,6 +723,36 @@
         </table>
       </div>
     </section>
+
+    <!-- TAB 4: SLOTS & GRUPPEN VERWALTEN -->
+    <section id="tab-slotManager" class="hidden">
+      <div id="slotManagerReadonlyNotice" class="panel" style="margin-bottom:16px;">
+        <p class="muted">Nur im <strong>Admin-Modus</strong> kannst du die Slot-Anzahlen für Gebäude-Upgrades ändern. Unten siehst du den aktuellen Ausbau.</p>
+      </div>
+
+      <div class="grid-cards">
+        <div class="panel">
+          <h2>Magietürme (max. 15 Slots / Turm)</h2>
+          <div id="magicSlotConfigList"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Defensivtürme (max. 15 Slots / Turm)</h2>
+          <div id="defenseSlotConfigList"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Mana-Schreine (max. 15 Slots / Schrein)</h2>
+          <div id="shrineSlotConfigList"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Hochburg (max. 35 Slots gesamt)</h2>
+          <p class="muted" style="margin-bottom:10px;">Wird automatisch in 3er-Gruppen (<code>H-Burg Gruppe XX</code>) aufgeteilt.</p>
+          <div id="castleSlotConfigList"></div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- MODAL FÜR PIN & GITHUB-TOKEN -->
@@ -720,7 +779,8 @@
     const TOKEN_STORAGE_KEY = "clan_aufstellung_gh_token_v1";
     const DEFAULT_PIN = "1234";
 
-    const TOTAL_POSSIBLE_TEAMS = 94;
+    const MAX_TOWER_SLOTS = 15;
+    const MAX_CASTLE_SLOTS = 35;
     const FREE_LABEL = "Frei";
     const FREE_FOR_RT_LABEL = "Frei für Reserveteam";
     const CONDITIONS_POSTEN_IDS = new Set([
@@ -904,6 +964,11 @@
         m.reserveTeam = m.reserveTeam === "Ja" ? "Ja" : "Nein";
         m.fourthTeam = m.fourthTeam === "Ja" ? "Ja" : "Nein";
       });
+      if (!Array.isArray(normalized.posten)) normalized.posten = [];
+      if (!Array.isArray(normalized.magicTowers)) normalized.magicTowers = [];
+      if (!Array.isArray(normalized.defenseTowers)) normalized.defenseTowers = [];
+      if (!Array.isArray(normalized.manaShrines)) normalized.manaShrines = [];
+      if (!Array.isArray(normalized.castleGroups)) normalized.castleGroups = [];
       return normalized;
     }
 
@@ -955,6 +1020,10 @@
       return new TextDecoder().decode(bytes);
     }
 
+    function isNonExistentSlot(val) {
+      return (val || "").trim().toLowerCase() === "nicht-existent";
+    }
+
     function isFreeSlotValue(val) {
       const lower = (val || "").trim().toLowerCase();
       return (
@@ -967,46 +1036,145 @@
     }
 
     function isPlacedSlotValue(val) {
-      return !isFreeSlotValue(val);
+      return !isFreeSlotValue(val) && !isNonExistentSlot(val);
+    }
+
+    function getBuildingSlotCount(item) {
+      let total = 0;
+      (item.groups || []).forEach(g => {
+        (g.slots || []).forEach(s => {
+          if (!isNonExistentSlot(s)) total += 1;
+        });
+      });
+      return total;
+    }
+
+    function getCastleSlotCount() {
+      let total = 0;
+      (state.castleGroups || []).forEach(cg => {
+        (cg.slots || []).forEach(s => {
+          if (!isNonExistentSlot(s)) total += 1;
+        });
+      });
+      return total;
+    }
+
+    function setBuildingSlotCount(sectionKey, itemIdx, newCount) {
+      const clamped = Math.max(0, Math.min(MAX_TOWER_SLOTS, Number(newCount) || 0));
+      const item = state[sectionKey][itemIdx];
+      const existingSlots = [];
+      (item.groups || []).forEach(g => {
+        (g.slots || []).forEach(s => {
+          if (!isNonExistentSlot(s)) existingSlots.push(s);
+        });
+      });
+
+      const nextSlots = [];
+      for (let i = 0; i < clamped; i++) {
+        nextSlots.push(i < existingSlots.length ? existingSlots[i] : "");
+      }
+
+      const groupCount = Math.ceil(clamped / 3);
+      const nextGroups = [];
+      for (let gIdx = 0; gIdx < groupCount; gIdx++) {
+        const gNum = String(gIdx + 1).padStart(2, "0");
+        const slice = nextSlots.slice(gIdx * 3, gIdx * 3 + 3);
+        nextGroups.push({
+          name: `Gruppe ${gNum}`,
+          shortGroup: `Gruppe ${gIdx + 1}`,
+          slots: slice
+        });
+      }
+
+      item.groups = nextGroups;
+    }
+
+    function setCastleSlotCount(newCount) {
+      const clamped = Math.max(0, Math.min(MAX_CASTLE_SLOTS, Number(newCount) || 0));
+      const existingSlots = [];
+      (state.castleGroups || []).forEach(cg => {
+        (cg.slots || []).forEach(s => {
+          if (!isNonExistentSlot(s)) existingSlots.push(s);
+        });
+      });
+
+      const nextSlots = [];
+      for (let i = 0; i < clamped; i++) {
+        nextSlots.push(i < existingSlots.length ? existingSlots[i] : "");
+      }
+
+      const groupCount = Math.ceil(clamped / 3);
+      const nextCastleGroups = [];
+      for (let gIdx = 0; gIdx < groupCount; gIdx++) {
+        const gNum = String(gIdx + 1).padStart(2, "0");
+        const slice = nextSlots.slice(gIdx * 3, gIdx * 3 + 3);
+        nextCastleGroups.push({
+          name: `H-Burg Gruppe ${gNum}`,
+          slots: slice
+        });
+      }
+
+      state.castleGroups = nextCastleGroups;
     }
 
     function countPlacedTeams() {
       let postenPlaced = 0;
+      let postenTotal = 0;
       (state.posten || []).forEach(p => {
-        if (isPlacedSlotValue(p.player)) postenPlaced += 1;
+        if (!isNonExistentSlot(p.player)) {
+          postenTotal += 1;
+          if (isPlacedSlotValue(p.player)) postenPlaced += 1;
+        }
       });
 
       const countGrouped = (list) => {
-        let c = 0;
+        let placed = 0;
+        let total = 0;
         (list || []).forEach(item => {
           (item.groups || []).forEach(g => {
             (g.slots || []).forEach(s => {
-              if (isPlacedSlotValue(s)) c += 1;
+              if (!isNonExistentSlot(s)) {
+                total += 1;
+                if (isPlacedSlotValue(s)) placed += 1;
+              }
             });
           });
         });
-        return c;
+        return { placed, total };
       };
 
-      const magicPlaced = countGrouped(state.magicTowers);
-      const defPlaced = countGrouped(state.defenseTowers);
-      const shrinePlaced = countGrouped(state.manaShrines);
+      const magic = countGrouped(state.magicTowers);
+      const def = countGrouped(state.defenseTowers);
+      const shrine = countGrouped(state.manaShrines);
 
       let castlePlaced = 0;
+      let castleTotal = 0;
       (state.castleGroups || []).forEach(cg => {
         (cg.slots || []).forEach(s => {
-          if (isPlacedSlotValue(s)) castlePlaced += 1;
+          if (!isNonExistentSlot(s)) {
+            castleTotal += 1;
+            if (isPlacedSlotValue(s)) castlePlaced += 1;
+          }
         });
       });
 
-      const totalPlaced = postenPlaced + magicPlaced + defPlaced + shrinePlaced + castlePlaced;
-      return { totalPlaced, postenPlaced, magicPlaced, defPlaced, shrinePlaced, castlePlaced };
+      const totalPlaced = postenPlaced + magic.placed + def.placed + shrine.placed + castlePlaced;
+      const totalSlots = postenTotal + magic.total + def.total + shrine.total + castleTotal;
+      return {
+        totalPlaced,
+        totalSlots,
+        postenPlaced,
+        magicPlaced: magic.placed,
+        defPlaced: def.placed,
+        shrinePlaced: shrine.placed,
+        castlePlaced
+      };
     }
 
     function updateTeamCounterBadge() {
       const stats = countPlacedTeams();
       const badge = document.getElementById("teamCounterBadge");
-      badge.textContent = `Gestellte Teams: ${stats.totalPlaced} / ${TOTAL_POSSIBLE_TEAMS}`;
+      badge.textContent = `Gestellte Teams: ${stats.totalPlaced} / ${stats.totalSlots}`;
       badge.title = `Posten: ${stats.postenPlaced} | Magietürme: ${stats.magicPlaced} | Defensivtürme: ${stats.defPlaced} | Mana-Schreine: ${stats.shrinePlaced} | Hochburg: ${stats.castlePlaced}`;
     }
 
@@ -1153,6 +1321,7 @@
       const viewNotice = document.getElementById("viewOnlyMembersNotice");
       const actionHeader = document.getElementById("memberActionHeader");
       const rtHint = document.getElementById("rtHintText");
+      const slotNotice = document.getElementById("slotManagerReadonlyNotice");
 
       unsavedBadge.classList.toggle("hidden", !(isAdmin && hasUnsavedChanges));
 
@@ -1167,6 +1336,7 @@
         addPanel.classList.remove("hidden");
         viewNotice.classList.add("hidden");
         actionHeader.classList.remove("hidden");
+        slotNotice.classList.add("hidden");
         rtHint.textContent = "Klicke auf einen Spielernamen, um RT✅ ein- oder auszuschalten.";
       } else {
         badge.className = "mode-pill view";
@@ -1179,6 +1349,7 @@
         addPanel.classList.add("hidden");
         viewNotice.classList.remove("hidden");
         actionHeader.classList.add("hidden");
+        slotNotice.classList.remove("hidden");
         rtHint.textContent = "Spieler mit Reserveteam sind mit RT✅ markiert.";
       }
     }
@@ -1229,7 +1400,7 @@
       const matches = [];
 
       state.posten.forEach(p => {
-        if ((p.player || "").toLowerCase().includes(q)) {
+        if (!isNonExistentSlot(p.player) && (p.player || "").toLowerCase().includes(q)) {
           matches.push(`${p.player} - ${p.id}, Slot 1`);
         }
       });
@@ -1238,7 +1409,7 @@
         items.forEach(item => {
           item.groups.forEach(g => {
             g.slots.forEach((slotPlayer, idx) => {
-              if ((slotPlayer || "").toLowerCase().includes(q)) {
+              if (!isNonExistentSlot(slotPlayer) && (slotPlayer || "").toLowerCase().includes(q)) {
                 matches.push(`${slotPlayer} - ${item.shortName || item.name}, ${g.shortGroup || g.name}, Slot ${idx + 1}`);
               }
             });
@@ -1252,7 +1423,7 @@
 
       state.castleGroups.forEach(cg => {
         cg.slots.forEach((slotPlayer, idx) => {
-          if ((slotPlayer || "").toLowerCase().includes(q)) {
+          if (!isNonExistentSlot(slotPlayer) && (slotPlayer || "").toLowerCase().includes(q)) {
             matches.push(`${slotPlayer} - Hochburg, ${cg.name}, Slot ${idx + 1}`);
           }
         });
@@ -1267,14 +1438,14 @@
       let count = 0;
 
       state.posten.forEach(p => {
-        if ((p.player || "").trim().toLowerCase() === target) count += 1;
+        if (!isNonExistentSlot(p.player) && (p.player || "").trim().toLowerCase() === target) count += 1;
       });
 
       const scanGroupList = (items) => {
         items.forEach(item => {
           item.groups.forEach(g => {
             g.slots.forEach(slotPlayer => {
-              if ((slotPlayer || "").trim().toLowerCase() === target) count += 1;
+              if (!isNonExistentSlot(slotPlayer) && (slotPlayer || "").trim().toLowerCase() === target) count += 1;
             });
           });
         });
@@ -1286,11 +1457,129 @@
 
       state.castleGroups.forEach(cg => {
         cg.slots.forEach(slotPlayer => {
-          if ((slotPlayer || "").trim().toLowerCase() === target) count += 1;
+          if (!isNonExistentSlot(slotPlayer) && (slotPlayer || "").trim().toLowerCase() === target) count += 1;
         });
       });
 
       return count;
+    }
+
+    function buildDiscordSlotList() {
+      const lines = [];
+
+      (state.posten || []).forEach(p => {
+        if (isNonExistentSlot(p.player)) return;
+        const val = (p.player || "").trim() || FREE_LABEL;
+        lines.push(`**${p.id}** - ${val}`);
+      });
+
+      const appendGrouped = (items) => {
+        (items || []).forEach(item => {
+          (item.groups || []).forEach(g => {
+            (g.slots || []).forEach((s, idx) => {
+              if (isNonExistentSlot(s)) return;
+              const val = (s || "").trim() || FREE_LABEL;
+              const areaName = item.shortName || item.name;
+              const groupName = g.shortGroup || g.name;
+              lines.push(`**${areaName}, ${groupName}, Slot ${idx + 1}** - ${val}`);
+            });
+          });
+        });
+      };
+
+      appendGrouped(state.magicTowers);
+      appendGrouped(state.defenseTowers);
+      appendGrouped(state.manaShrines);
+
+      (state.castleGroups || []).forEach(cg => {
+        (cg.slots || []).forEach((s, idx) => {
+          if (isNonExistentSlot(s)) return;
+          const val = (s || "").trim() || FREE_LABEL;
+          lines.push(`**${cg.name}, Slot ${idx + 1}** - ${val}`);
+        });
+      });
+
+      return lines.join("\n");
+    }
+
+    function abbreviateSlotMatch(matchStr) {
+      const dashIdx = matchStr.indexOf(" - ");
+      const locPart = dashIdx >= 0 ? matchStr.slice(dashIdx + 3).trim() : matchStr.trim();
+
+      const postenMatch = locPart.match(/^Posten\s*0?(\d+)/i);
+      if (postenMatch) {
+        return `P${postenMatch[1].padStart(2, "0")}`;
+      }
+
+      const parts = locPart.split(",").map(s => s.trim());
+      if (parts.length >= 3) {
+        const areaRaw = parts[0];
+        const groupRaw = parts[1];
+        const slotRaw = parts[2];
+
+        let areaShort = areaRaw;
+        if (/^Magieturm/i.test(areaRaw)) {
+          areaShort = "MT" + (areaRaw.match(/(\d+)/)?.[1] || "");
+        } else if (/^Defensivturm/i.test(areaRaw)) {
+          areaShort = "DT" + (areaRaw.match(/(\d+)/)?.[1] || "");
+        } else if (/^Mana-Schrein/i.test(areaRaw)) {
+          areaShort = "MS" + (areaRaw.match(/(\d+)/)?.[1] || "");
+        } else if (/^Hochburg/i.test(areaRaw)) {
+          areaShort = "HB";
+        }
+
+        const groupNum = groupRaw.match(/(\d+)/)?.[1];
+        const groupShort = groupNum ? `G${groupNum}` : groupRaw;
+        const slotNum = slotRaw.match(/(\d+)/)?.[1];
+        const slotShort = slotNum ? `S${slotNum}` : slotRaw;
+
+        return `${areaShort} ${groupShort} ${slotShort}`.trim();
+      }
+
+      return locPart;
+    }
+
+    function buildCompactPlayerChatMessage(playerName, maxLen = 159) {
+      const cleanName = (playerName || "").trim();
+      const hits = getAssignedSlotsForPlayer(cleanName);
+      if (!cleanName || !hits.length) return "";
+
+      const shortSlots = hits.map(abbreviateSlotMatch);
+      const prefix = `${cleanName}: `;
+      let out = prefix;
+
+      for (let i = 0; i < shortSlots.length; i++) {
+        const sep = i === 0 ? "" : ", ";
+        const nextItem = sep + shortSlots[i];
+        if (out.length + nextItem.length <= maxLen) {
+          out += nextItem;
+        } else {
+          const remaining = shortSlots.length - i;
+          const suffix = ` (+${remaining})`;
+          while (out.length + suffix.length > maxLen && out.length > prefix.length) {
+            out = out.slice(0, -1);
+          }
+          if (out.length + suffix.length <= maxLen) {
+            out += suffix;
+          }
+          break;
+        }
+      }
+
+      return out.slice(0, maxLen);
+    }
+
+    async function copyTextToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
     }
 
     function renderReserveTeamBoxes(filter) {
@@ -1389,6 +1678,7 @@
       const grid = document.getElementById("postenGrid");
       grid.innerHTML = "";
       state.posten.forEach((p, idx) => {
+        if (isNonExistentSlot(p.player)) return;
         const hasConditions = CONDITIONS_POSTEN_IDS.has(p.id);
         const currentPlayer = p.player || "";
         const isFree = isFreeSlotValue(currentPlayer);
@@ -1427,7 +1717,17 @@
       const container = document.getElementById(containerId);
       container.innerHTML = "";
       items.forEach((item, itemIdx) => {
-        const flatText = `${item.name} ` + item.groups.map(g => `${g.name} ${g.slots.join(" ")}`).join(" ");
+        const activeGroups = (item.groups || [])
+          .map((g, gIdx) => ({
+            g,
+            gIdx,
+            visibleSlots: (g.slots || [])
+              .map((s, sIdx) => ({ s, sIdx }))
+              .filter(entry => !isNonExistentSlot(entry.s))
+          }))
+          .filter(entry => entry.visibleSlots.length > 0);
+
+        const flatText = `${item.name} ` + activeGroups.map(eg => `${eg.g.name} ${eg.visibleSlots.map(v => v.s).join(" ")}`).join(" ");
         if (!matchesSearch(flatText, filter)) return;
 
         const card = document.createElement("div");
@@ -1435,11 +1735,11 @@
         card.innerHTML = `
           <div class="card-header">
             <span class="card-title">${item.name}</span>
-            <span class="badge">${item.groups.length} Gruppen</span>
+            <span class="badge">${activeGroups.length} Gruppen</span>
           </div>
         `;
 
-        item.groups.forEach((g, gIdx) => {
+        activeGroups.forEach(({ g, gIdx, visibleSlots }) => {
           const box = document.createElement("div");
           box.className = "group-box";
           const gTitle = document.createElement("div");
@@ -1447,7 +1747,7 @@
           gTitle.textContent = g.name;
           box.appendChild(gTitle);
 
-          g.slots.forEach((slotVal, sIdx) => {
+          visibleSlots.forEach(({ s: slotVal, sIdx }) => {
             const row = document.createElement("div");
             row.className = "slot-row";
             const lbl = document.createElement("span");
@@ -1473,7 +1773,12 @@
       const container = document.getElementById("castleGrid");
       container.innerHTML = "";
       state.castleGroups.forEach((cg, cgIdx) => {
-        const flatText = `${cg.name} ${cg.slots.join(" ")}`;
+        const visibleSlots = (cg.slots || [])
+          .map((s, sIdx) => ({ s, sIdx }))
+          .filter(entry => !isNonExistentSlot(entry.s));
+        if (!visibleSlots.length) return;
+
+        const flatText = `${cg.name} ${visibleSlots.map(v => v.s).join(" ")}`;
         if (!matchesSearch(flatText, filter)) return;
 
         const card = document.createElement("div");
@@ -1481,10 +1786,10 @@
         card.innerHTML = `
           <div class="card-header">
             <span class="card-title">${cg.name}</span>
-            <span class="badge">3 Slots</span>
+            <span class="badge">${visibleSlots.length} Slots</span>
           </div>
         `;
-        cg.slots.forEach((slotVal, sIdx) => {
+        visibleSlots.forEach(({ s: slotVal, sIdx }) => {
           const row = document.createElement("div");
           row.className = "slot-row";
           const lbl = document.createElement("span");
@@ -1514,6 +1819,7 @@
       const rows = [];
 
       state.posten.forEach(p => {
+        if (isNonExistentSlot(p.player)) return;
         const hasConditions = CONDITIONS_POSTEN_IDS.has(p.id);
         const s1 = formatSlotDisplayText(p.player);
         rows.push({
@@ -1530,13 +1836,18 @@
       const pushGrouped = (areaName, list) => {
         list.forEach(item => {
           item.groups.forEach(g => {
+            const slots = [0, 1, 2].map(i => {
+              const raw = g.slots[i];
+              if (raw === undefined || isNonExistentSlot(raw)) {
+                return { text: "—", isFree: false };
+              }
+              return { text: formatSlotDisplayText(raw), isFree: isFreeSlotValue(raw) };
+            });
+            if (slots.every(s => s.text === "—")) return;
             rows.push({
               area: areaName,
               label: `${item.name} – ${g.name}`,
-              slots: [0, 1, 2].map(i => ({
-                text: formatSlotDisplayText(g.slots[i]),
-                isFree: isFreeSlotValue(g.slots[i])
-              }))
+              slots
             });
           });
         });
@@ -1547,13 +1858,18 @@
       pushGrouped("Mana-Schreine", state.manaShrines);
 
       state.castleGroups.forEach(cg => {
+        const slots = [0, 1, 2].map(i => {
+          const raw = cg.slots[i];
+          if (raw === undefined || isNonExistentSlot(raw)) {
+            return { text: "—", isFree: false };
+          }
+          return { text: formatSlotDisplayText(raw), isFree: isFreeSlotValue(raw) };
+        });
+        if (slots.every(s => s.text === "—")) return;
         rows.push({
           area: "Hochburg",
           label: cg.name,
-          slots: [0, 1, 2].map(i => ({
-            text: formatSlotDisplayText(cg.slots[i]),
-            isFree: isFreeSlotValue(cg.slots[i])
-          }))
+          slots
         });
       });
 
@@ -1654,6 +1970,135 @@
       });
     }
 
+    function renderBuildingSlotConfigList(sectionKey, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      (state[sectionKey] || []).forEach((item, idx) => {
+        const currentCount = getBuildingSlotCount(item);
+        const row = document.createElement("div");
+        row.className = "slot-config-row";
+
+        const label = document.createElement("div");
+        label.innerHTML = `<strong>${item.shortName || item.name}</strong><div class="muted">${item.groups.length} Gruppe(n)</div>`;
+
+        const controls = document.createElement("div");
+        controls.className = "slot-config-controls";
+
+        if (!isAdmin) {
+          const badge = document.createElement("span");
+          badge.className = "badge";
+          badge.textContent = `${currentCount} / ${MAX_TOWER_SLOTS} Slots`;
+          controls.appendChild(badge);
+        } else {
+          const decBtn = document.createElement("button");
+          decBtn.type = "button";
+          decBtn.className = "secondary small";
+          decBtn.textContent = "−";
+          decBtn.disabled = currentCount <= 0;
+          decBtn.addEventListener("click", () => {
+            setBuildingSlotCount(sectionKey, idx, currentCount - 1);
+            markDirty();
+          });
+
+          const numInput = document.createElement("input");
+          numInput.type = "number";
+          numInput.min = "0";
+          numInput.max = String(MAX_TOWER_SLOTS);
+          numInput.value = String(currentCount);
+          numInput.addEventListener("change", () => {
+            setBuildingSlotCount(sectionKey, idx, numInput.value);
+            markDirty();
+          });
+
+          const incBtn = document.createElement("button");
+          incBtn.type = "button";
+          incBtn.className = "secondary small";
+          incBtn.textContent = "+";
+          incBtn.disabled = currentCount >= MAX_TOWER_SLOTS;
+          incBtn.addEventListener("click", () => {
+            setBuildingSlotCount(sectionKey, idx, currentCount + 1);
+            markDirty();
+          });
+
+          controls.appendChild(decBtn);
+          controls.appendChild(numInput);
+          controls.appendChild(incBtn);
+        }
+
+        row.appendChild(label);
+        row.appendChild(controls);
+        container.appendChild(row);
+      });
+    }
+
+    function renderCastleSlotConfig() {
+      const container = document.getElementById("castleSlotConfigList");
+      container.innerHTML = "";
+      const currentCount = getCastleSlotCount();
+      const groupCount = (state.castleGroups || []).length;
+
+      const row = document.createElement("div");
+      row.className = "slot-config-row";
+
+      const label = document.createElement("div");
+      label.innerHTML = `<strong>Hochburg Gesamt-Slots</strong><div class="muted">${groupCount} Gruppe(n) aktiv</div>`;
+
+      const controls = document.createElement("div");
+      controls.className = "slot-config-controls";
+
+      if (!isAdmin) {
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = `${currentCount} / ${MAX_CASTLE_SLOTS} Slots`;
+        controls.appendChild(badge);
+      } else {
+        const decBtn = document.createElement("button");
+        decBtn.type = "button";
+        decBtn.className = "secondary small";
+        decBtn.textContent = "−";
+        decBtn.disabled = currentCount <= 0;
+        decBtn.addEventListener("click", () => {
+          setCastleSlotCount(currentCount - 1);
+          markDirty();
+        });
+
+        const numInput = document.createElement("input");
+        numInput.type = "number";
+        numInput.min = "0";
+        numInput.max = String(MAX_CASTLE_SLOTS);
+        numInput.value = String(currentCount);
+        numInput.addEventListener("change", () => {
+          setCastleSlotCount(numInput.value);
+          markDirty();
+        });
+
+        const incBtn = document.createElement("button");
+        incBtn.type = "button";
+        incBtn.className = "secondary small";
+        incBtn.textContent = "+";
+        incBtn.disabled = currentCount >= MAX_CASTLE_SLOTS;
+        incBtn.addEventListener("click", () => {
+          setCastleSlotCount(currentCount + 1);
+          markDirty();
+        });
+
+        controls.appendChild(decBtn);
+        controls.appendChild(numInput);
+        controls.appendChild(incBtn);
+      }
+
+      row.appendChild(label);
+      row.appendChild(controls);
+      container.appendChild(row);
+    }
+
+    function renderSlotManager() {
+      renderBuildingSlotConfigList("magicTowers", "magicSlotConfigList");
+      renderBuildingSlotConfigList("defenseTowers", "defenseSlotConfigList");
+      renderBuildingSlotConfigList("manaShrines", "shrineSlotConfigList");
+      renderCastleSlotConfig();
+    }
+
     function renderPlayerSlotLookup() {
       const inputVal = document.getElementById("playerSlotInput").value.trim();
       const out = document.getElementById("playerSlotOutput");
@@ -1682,6 +2127,7 @@
       renderCastle(filter);
       renderClassicTable(filter);
       renderMembersTable(filter);
+      renderSlotManager();
       renderPlayerSlotLookup();
     }
 
@@ -1692,6 +2138,28 @@
     });
 
     document.getElementById("refreshCloudBtn").addEventListener("click", () => loadFromGitHub(false));
+
+    document.getElementById("copyDiscordListBtn").addEventListener("click", async () => {
+      const text = buildDiscordSlotList();
+      await copyTextToClipboard(text);
+      showBanner("Discord-Liste in die Zwischenablage kopiert!", "success");
+    });
+
+    document.getElementById("copyPlayerChatBtn").addEventListener("click", async () => {
+      const inputVal = document.getElementById("playerSlotInput").value.trim();
+      if (!inputVal) {
+        showBanner("Bitte zuerst einen Spielernamen eingeben.", "error");
+        return;
+      }
+      const chatMsg = buildCompactPlayerChatMessage(inputVal, 159);
+      if (!chatMsg) {
+        showBanner(`Für "${inputVal}" wurden keine Slots gefunden.`, "error");
+        return;
+      }
+      await copyTextToClipboard(chatMsg);
+      showBanner(`Kopiert (${chatMsg.length}/159 Zeichen): ${chatMsg}`, "success");
+    });
+
     document.getElementById("adminAuthBtn").addEventListener("click", () => openModal("login"));
     document.getElementById("publishGithubBtn").addEventListener("click", saveToGitHub);
     document.getElementById("tokenSetupBtn").addEventListener("click", () => {
@@ -1774,6 +2242,7 @@
         document.getElementById("tab-defense").classList.toggle("hidden", tab !== "defense");
         document.getElementById("tab-classicTable").classList.toggle("hidden", tab !== "classicTable");
         document.getElementById("tab-members").classList.toggle("hidden", tab !== "members");
+        document.getElementById("tab-slotManager").classList.toggle("hidden", tab !== "slotManager");
       });
     });
 
