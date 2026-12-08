@@ -233,15 +233,6 @@
             "--Aryama--",
             ""
           ]
-        },
-        {
-          "name": "Gruppe 02",
-          "shortGroup": "Gruppe 2",
-          "slots": [
-            "Taigalnomata",
-            "",
-            ""
-          ]
         }
       ]
     },
@@ -262,9 +253,7 @@
           "name": "Gruppe 02",
           "shortGroup": "Gruppe 2",
           "slots": [
-            "Vallbrand",
-            "",
-            ""
+            "Vallbrand"
           ]
         }
       ]
@@ -286,9 +275,7 @@
           "name": "Gruppe 02",
           "shortGroup": "Gruppe 2",
           "slots": [
-            "Tungil",
-            "DarkEpic",
-            ""
+            "Tungil"
           ]
         }
       ]
@@ -310,9 +297,7 @@
           "name": "Gruppe 02",
           "shortGroup": "Gruppe 2",
           "slots": [
-            "DarkEpic",
-            "",
-            ""
+            "DarkEpic"
           ]
         }
       ]
