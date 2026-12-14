@@ -121,11 +121,6 @@
       "reserveTeam": "Nein"
     },
     {
-      "name": "Venomous Diva",
-      "fourthTeam": "Nein",
-      "reserveTeam": "Nein"
-    },
-    {
       "name": "DEGOLI",
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
@@ -142,6 +137,11 @@
     },
     {
       "name": "IDDQD IDKFA",
+      "fourthTeam": "Nein",
+      "reserveTeam": "Nein"
+    },
+    {
+      "name": "MizzTKitty",
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
     }
