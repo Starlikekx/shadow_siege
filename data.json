@@ -1,11 +1,6 @@
 {
   "members": [
     {
-      "name": "Ganschi",
-      "fourthTeam": "Nein",
-      "reserveTeam": "Nein"
-    },
-    {
       "name": "NachtSchwinge",
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
@@ -144,6 +139,11 @@
       "name": "Tungdil",
       "fourthTeam": "Ja",
       "reserveTeam": "Nein"
+    },
+    {
+      "name": "[CHS]L4R4Cr0fT",
+      "fourthTeam": "Ja",
+      "reserveTeam": "Ja"
     }
   ],
   "posten": [
