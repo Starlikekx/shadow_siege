@@ -61,11 +61,6 @@
       "reserveTeam": "Ja"
     },
     {
-      "name": "Albaner19996",
-      "fourthTeam": "Nein",
-      "reserveTeam": "Nein"
-    },
-    {
       "name": "GonFreecs92",
       "fourthTeam": "Ja",
       "reserveTeam": "Ja"
@@ -144,6 +139,11 @@
       "name": "[CHS]L4R4Cr0fT",
       "fourthTeam": "Ja",
       "reserveTeam": "Ja"
+    },
+    {
+      "name": "IDDQD IDKFA",
+      "fourthTeam": "Nein",
+      "reserveTeam": "Nein"
     }
   ],
   "posten": [
