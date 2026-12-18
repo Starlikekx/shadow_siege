@@ -101,11 +101,6 @@
       "reserveTeam": "Nein"
     },
     {
-      "name": "DarkEpic",
-      "fourthTeam": "Nein",
-      "reserveTeam": "Nein"
-    },
-    {
       "name": "Verena Rae",
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
@@ -144,6 +139,16 @@
       "name": "MizzTKitty",
       "fourthTeam": "Nein",
       "reserveTeam": "Nein"
+    },
+    {
+      "name": "~ Pray 4 Ray ~",
+      "fourthTeam": "Ja",
+      "reserveTeam": "Ja"
+    },
+    {
+      "name": "~ grumpy Ray ~",
+      "fourthTeam": "Ja",
+      "reserveTeam": "Ja"
     }
   ],
   "posten": [
