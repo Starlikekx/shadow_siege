@@ -170,11 +170,11 @@
     },
     {
       "id": "Posten 05",
-      "player": ""
+      "player": "MizzTKitty"
     },
     {
       "id": "Posten 06",
-      "player": ""
+      "player": "Ike.ezio"
     },
     {
       "id": "Posten 07",
@@ -236,7 +236,7 @@
           "slots": [
             "Abraka_dabra",
             "--Aryama--",
-            ""
+            "~ grumpy Ray ~"
           ]
         }
       ]
@@ -249,7 +249,7 @@
           "name": "Gruppe 01",
           "shortGroup": "Gruppe 1",
           "slots": [
-            "Frei",
+            "MizzTKitty",
             "Elidas1989",
             "Tungdil"
           ]
@@ -271,7 +271,7 @@
           "name": "Gruppe 01",
           "shortGroup": "Gruppe 1",
           "slots": [
-            "Frei",
+            "DEGOLI",
             "Mortican",
             "Rick2601"
           ]
@@ -302,7 +302,7 @@
           "name": "Gruppe 02",
           "shortGroup": "Gruppe 2",
           "slots": [
-            "Frei"
+            "Ike.ezio"
           ]
         }
       ]
@@ -319,7 +319,7 @@
           "slots": [
             "Abraka_dabra",
             "Yell Over",
-            "BRM80"
+            "Verena Rae"
           ]
         }
       ]
@@ -354,9 +354,9 @@
           "name": "Gruppe 01",
           "shortGroup": "Gruppe 1",
           "slots": [
-            "DEGOLI",
+            "ShadowReaper",
             "Verena Rae",
-            "TOX_Snowflake"
+            "IDDQD IDKFA"
           ]
         },
         {
@@ -376,9 +376,9 @@
           "name": "Gruppe 01",
           "shortGroup": "Gruppe 1",
           "slots": [
-            "Frei",
+            "~ grumpy Ray ~",
             "--Aryama--",
-            ""
+            "IDDQD IDKFA"
           ]
         },
         {
@@ -400,9 +400,9 @@
           "name": "Gruppe 01",
           "shortGroup": "Gruppe 1",
           "slots": [
-            "Frei",
+            "~ Pray 4 Ray ~",
             "Verena Rae",
-            "Frei für Reserveteam"
+            "BRM80"
           ]
         },
         {
@@ -479,7 +479,7 @@
       "name": "H-Burg Gruppe 01",
       "slots": [
         "strain 19",
-        "Frei",
+        "[CHS]L4R4Cr0fT",
         "Mortican"
       ]
     },
@@ -487,15 +487,15 @@
       "name": "H-Burg Gruppe 02",
       "slots": [
         "NachtSchwinge",
-        "Frei",
+        "IDDQD IDKFA",
         "SirBerster"
       ]
     },
     {
       "name": "H-Burg Gruppe 03",
       "slots": [
-        "Frei",
-        "Frei",
+        "Blechmann",
+        "~ Pray 4 Ray ~",
         "BRM80"
       ]
     },
@@ -527,7 +527,7 @@
       "name": "H-Burg Gruppe 07",
       "slots": [
         "Tungdil",
-        "Blechmann",
+        "IDDQD IDKFA",
         "Malapropos"
       ]
     },
@@ -535,8 +535,8 @@
       "name": "H-Burg Gruppe 08",
       "slots": [
         "NachtSchwinge",
-        "~ Pray 4 Ray ~",
-        "SirBerster"
+        "SirBerster",
+        "~ Pray 4 Ray ~"
       ]
     },
     {
