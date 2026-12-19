@@ -263,6 +263,17 @@
       color: #fecaca;
     }
 
+    select.slot-free-select option {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    select.slot-free-select option[value="Frei"],
+    select.slot-free-select option[value="Frei für Reserveteam"] {
+      background: #3a1d24;
+      color: #fecaca;
+    }
+
     button {
       background: var(--accent);
       color: #fff;
@@ -750,26 +761,38 @@
         <p class="muted">Nur im <strong>Admin-Modus</strong> kannst du die Slot-Anzahlen für Gebäude-Upgrades ändern. Unten siehst du den aktuellen Ausbau.</p>
       </div>
 
+      <div class="panel admin-clear-btn hidden" style="margin-bottom:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div>
+          <h2 style="margin-bottom:2px;">Posten (01–18)</h2>
+          <p class="muted">Einzelne Posten oder alle Posten auf „Frei“ setzen.</p>
+        </div>
+        <button type="button" class="danger small" data-clear="posten">Posten leeren…</button>
+      </div>
+
       <div class="grid-cards">
         <div class="panel">
           <h2>Magietürme (max. 15 Slots / Turm)</h2>
           <div id="magicSlotConfigList"></div>
+          <button type="button" class="danger small admin-clear-btn hidden" data-clear="magicTowers" style="margin-top:12px;">Magietürme leeren…</button>
         </div>
 
         <div class="panel">
           <h2>Defensivtürme (max. 15 Slots / Turm)</h2>
           <div id="defenseSlotConfigList"></div>
+          <button type="button" class="danger small admin-clear-btn hidden" data-clear="defenseTowers" style="margin-top:12px;">Defensivtürme leeren…</button>
         </div>
 
         <div class="panel">
           <h2>Mana-Schreine (max. 15 Slots / Schrein)</h2>
           <div id="shrineSlotConfigList"></div>
+          <button type="button" class="danger small admin-clear-btn hidden" data-clear="manaShrines" style="margin-top:12px;">Mana-Schreine leeren…</button>
         </div>
 
         <div class="panel">
           <h2>Hochburg (max. 35 Slots gesamt)</h2>
           <p class="muted" style="margin-bottom:10px;">Wird automatisch in 3er-Gruppen (<code>H-Burg Gruppe XX</code>) aufgeteilt.</p>
           <div id="castleSlotConfigList"></div>
+          <button type="button" class="danger small admin-clear-btn hidden" data-clear="castleGroups" style="margin-top:12px;">Hochburg leeren…</button>
         </div>
       </div>
     </section>
@@ -785,6 +808,25 @@
       <div class="modal-actions">
         <button type="button" class="secondary small" id="modalCancelBtn">Abbrechen</button>
         <button type="button" class="success small" id="modalConfirmBtn">Bestätigen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FÜR SELEKTIVES LEEREN -->
+  <div id="clearModalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:520px; max-height:82vh; overflow-y:auto;">
+      <h3 id="clearModalTitle">Bereich leeren</h3>
+      <p class="muted" style="margin-bottom:10px;">
+        Standardmäßig ist alles ausgewählt. Entferne den Haken bei Gebäuden oder Gruppen, die bleiben sollen.
+      </p>
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <button type="button" class="secondary small" id="clearSelectAllBtn">Alle auswählen</button>
+        <button type="button" class="secondary small" id="clearSelectNoneBtn">Keine auswählen</button>
+      </div>
+      <div id="clearModalList" style="display:flex; flex-direction:column; gap:8px;"></div>
+      <div class="modal-actions">
+        <button type="button" class="secondary small" id="clearModalCancelBtn">Abbrechen</button>
+        <button type="button" class="danger small" id="clearModalConfirmBtn">Auswahl leeren</button>
       </div>
     </div>
   </div>
@@ -847,6 +889,7 @@
     let currentSha = null;
     let modalMode = null;
     let renameMemberIndex = null;
+    let pendingClearCategory = null;
     let discordCopyQueue = [];
     let discordCopyIndex = 0;
 
@@ -1256,6 +1299,10 @@
         slotNotice.classList.remove("hidden");
         rtHint.textContent = "Spieler mit Reserveteam sind mit RT✅ markiert.";
       }
+
+      document.querySelectorAll(".admin-clear-btn").forEach(btn => {
+        btn.classList.toggle("hidden", !isAdmin);
+      });
     }
 
     function openModal(mode, memberIdx = null) {
@@ -1305,6 +1352,63 @@
       modalMode = null;
       renameMemberIndex = null;
       document.getElementById("modalBackdrop").classList.add("hidden");
+    }
+
+    function openClearModal(categoryKey) {
+      if (!isAdmin) return;
+      pendingClearCategory = categoryKey;
+
+      const titles = {
+        posten: "Posten leeren",
+        magicTowers: "Magietürme leeren",
+        defenseTowers: "Defensivtürme leeren",
+        manaShrines: "Mana-Schreine leeren",
+        castleGroups: "Hochburg leeren"
+      };
+
+      const listEl = document.getElementById("clearModalList");
+      listEl.innerHTML = "";
+      document.getElementById("clearModalTitle").textContent = titles[categoryKey] || "Bereich leeren";
+
+      const addCheckboxRow = (label, valueAttr, checked = true, indent = false) => {
+        const row = document.createElement("label");
+        row.style.cssText = `display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:8px; background:var(--surface-2); margin-left:${indent ? "18px" : "0"}; cursor:pointer;`;
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = checked;
+        cb.dataset.clearTarget = valueAttr;
+        const span = document.createElement("span");
+        span.textContent = label;
+        row.appendChild(cb);
+        row.appendChild(span);
+        listEl.appendChild(row);
+      };
+
+      if (categoryKey === "posten") {
+        (state.posten || []).forEach((p, pIdx) => {
+          if (!isNonExistentSlot(p.player)) {
+            addCheckboxRow(`${p.id} (${formatSlotDisplayText(p.player)})`, `p:${pIdx}`, true);
+          }
+        });
+      } else if (categoryKey === "castleGroups") {
+        (state.castleGroups || []).forEach((cg, cgIdx) => {
+          addCheckboxRow(cg.name, `cg:${cgIdx}`, true);
+        });
+      } else {
+        (state[categoryKey] || []).forEach((item, itemIdx) => {
+          addCheckboxRow(item.name, `item:${itemIdx}`, true);
+          (item.groups || []).forEach((g, gIdx) => {
+            addCheckboxRow(g.name, `grp:${itemIdx}:${gIdx}`, true, true);
+          });
+        });
+      }
+
+      document.getElementById("clearModalBackdrop").classList.remove("hidden");
+    }
+
+    function closeClearModal() {
+      pendingClearCategory = null;
+      document.getElementById("clearModalBackdrop").classList.add("hidden");
     }
 
     function getAllMemberNames() {
@@ -2229,6 +2333,56 @@
         e.preventDefault();
         document.getElementById("modalConfirmBtn").click();
       }
+    });
+
+    document.querySelectorAll("button.admin-clear-btn[data-clear]").forEach(btn => {
+      btn.addEventListener("click", () => openClearModal(btn.dataset.clear));
+    });
+
+    document.getElementById("clearSelectAllBtn").addEventListener("click", () => {
+      document.querySelectorAll("#clearModalList input[type='checkbox']").forEach(cb => { cb.checked = true; });
+    });
+
+    document.getElementById("clearSelectNoneBtn").addEventListener("click", () => {
+      document.querySelectorAll("#clearModalList input[type='checkbox']").forEach(cb => { cb.checked = false; });
+    });
+
+    document.getElementById("clearModalCancelBtn").addEventListener("click", closeClearModal);
+
+    document.getElementById("clearModalConfirmBtn").addEventListener("click", () => {
+      if (!isAdmin || !pendingClearCategory) return;
+      const targets = new Set(
+        Array.from(document.querySelectorAll("#clearModalList input[type='checkbox']:checked"))
+          .map(cb => cb.dataset.clearTarget)
+      );
+
+      if (pendingClearCategory === "posten") {
+        (state.posten || []).forEach((p, pIdx) => {
+          if (targets.has(`p:${pIdx}`) && !isNonExistentSlot(p.player)) {
+            p.player = FREE_LABEL;
+          }
+        });
+      } else if (pendingClearCategory === "castleGroups") {
+        (state.castleGroups || []).forEach((cg, cgIdx) => {
+          if (targets.has(`cg:${cgIdx}`)) {
+            cg.slots = (cg.slots || []).map(s => (isNonExistentSlot(s) ? s : FREE_LABEL));
+          }
+        });
+      } else {
+        const cat = pendingClearCategory;
+        (state[cat] || []).forEach((item, itemIdx) => {
+          const wholeItem = targets.has(`item:${itemIdx}`);
+          (item.groups || []).forEach((g, gIdx) => {
+            if (wholeItem || targets.has(`grp:${itemIdx}:${gIdx}`)) {
+              g.slots = (g.slots || []).map(s => (isNonExistentSlot(s) ? s : FREE_LABEL));
+            }
+          });
+        });
+      }
+
+      closeClearModal();
+      showBanner("Ausgewählte Bereiche/Gruppen wurden geleert. Mit „Für alle speichern (GitHub)“ veröffentlichen.", "success");
+      markDirty();
     });
 
     document.getElementById("globalSearch").addEventListener("input", renderAll);
