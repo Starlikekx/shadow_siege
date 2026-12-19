@@ -359,6 +359,13 @@
       font-weight: 600;
     }
 
+    .badge.warn-cap {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.45);
+      font-weight: 700;
+    }
+
     .group-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -433,6 +440,15 @@
       border-radius: 12px;
       padding: 12px;
       margin-bottom: 18px;
+    }
+
+    .table-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     table {
@@ -709,6 +725,10 @@
       </div>
 
       <div class="table-wrap">
+        <div class="table-header-row">
+          <h2 style="color:#cfe0ff;">Clanmitglieder</h2>
+          <span id="memberCountBadge" class="badge">0/30</span>
+        </div>
         <table>
           <thead>
             <tr>
@@ -755,7 +775,7 @@
     </section>
   </div>
 
-  <!-- MODAL FÜR PIN & GITHUB-TOKEN -->
+  <!-- MODAL FÜR PIN, GITHUB-TOKEN & UMBENENNEN -->
   <div id="modalBackdrop" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3 id="modalTitle">Admin-PIN eingeben</h3>
@@ -781,6 +801,7 @@
 
     const MAX_TOWER_SLOTS = 15;
     const MAX_CASTLE_SLOTS = 35;
+    const MAX_CLAN_MEMBERS = 30;
     const FREE_LABEL = "Frei";
     const FREE_FOR_RT_LABEL = "Frei für Reserveteam";
     const CONDITIONS_POSTEN_IDS = new Set([
@@ -793,164 +814,12 @@
 
     const FALLBACK_STATE = {
       announcements: "",
-      members: [
-        { name: "Ganschi", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "NachtSchwinge", fourthTeam: "Ja", reserveTeam: "Nein" },
-        { name: "--Aryama--", fourthTeam: "Ja", reserveTeam: "Nein" },
-        { name: "Blechmann", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "Tungil", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "ShadowKing2nd", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "Arthuuuz", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "Mortican", fourthTeam: "Ja", reserveTeam: "Nein" },
-        { name: "BRM80", fourthTeam: "Ja", reserveTeam: "Nein" },
-        { name: "Kazoi", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "Abraka_dabra", fourthTeam: "Ja", reserveTeam: "Nein" },
-        { name: "Malapropos", fourthTeam: "Ja", reserveTeam: "Nein" },
-        { name: "Vallbrand", fourthTeam: "Ja", reserveTeam: "Nein" },
-        { name: "Starlikekx", fourthTeam: "Ja", reserveTeam: "Nein" },
-        { name: "Albaner19996", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "GonFreecs92", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "Elidas1989", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "h3adhunt3rz", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "SirBerster", fourthTeam: "Ja", reserveTeam: "Nein" },
-        { name: "TOX_Snowflake", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "Yell Over", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "strain 19", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "Rick2601", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "BITTE BESETZEN", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "DarkEpic", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "Verena Rae", fourthTeam: "Ja", reserveTeam: "Nein" },
-        { name: "ShadowReaper", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "Taigalnomata", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "Venomous Diva", fourthTeam: "Nein", reserveTeam: "Nein" },
-        { name: "DEGOLI", fourthTeam: "Ja", reserveTeam: "Nein" },
-      ],
-      posten: [
-        { id: "Posten 01", player: "Ganschi" },
-        { id: "Posten 02", player: "Arthuuuz" },
-        { id: "Posten 03", player: "Arthuuuz" },
-        { id: "Posten 04", player: "strain 19" },
-        { id: "Posten 05", player: "" },
-        { id: "Posten 06", player: "" },
-        { id: "Posten 07", player: "Abraka_dabra" },
-        { id: "Posten 08", player: "--Aryama--" },
-        { id: "Posten 09", player: "Elidas1989" },
-        { id: "Posten 10", player: "DarkEpic" },
-        { id: "Posten 11", player: "SirBerster" },
-        { id: "Posten 12", player: "Mit Bedingungen besetzen" },
-        { id: "Posten 13", player: "Kazoi" },
-        { id: "Posten 14", player: "Blechmann" },
-        { id: "Posten 15", player: "Malapropos" },
-        { id: "Posten 16", player: "ShadowKing2nd" },
-        { id: "Posten 17", player: "ShadowReaper" },
-        { id: "Posten 18", player: "h3adhunt3rz" }
-      ],
-      magicTowers: [
-        {
-          name: "Magieturm 01 (rechts)",
-          shortName: "Magieturm 1",
-          groups: [
-            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["Abraka_dabra", "--Aryama--", ""] },
-            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["Taigalnomata", "", ""] }
-          ]
-        },
-        {
-          name: "Magieturm 02 (links)",
-          shortName: "Magieturm 2",
-          groups: [
-            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["Ganschi", "Elidas1989", "Tungil"] },
-            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["Vallbrand", "", ""] }
-          ]
-        },
-        {
-          name: "Magieturm 03 (links)",
-          shortName: "Magieturm 3",
-          groups: [
-            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["Albaner19996", "Mortican", "Rick2601"] },
-            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["Tungil", "DarkEpic", ""] }
-          ]
-        },
-        {
-          name: "Magieturm 04 (mitte)",
-          shortName: "Magieturm 4",
-          groups: [
-            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["Kazoi", "SirBerster", "Vallbrand"] },
-            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["DarkEpic", "", ""] }
-          ]
-        }
-      ],
-      defenseTowers: [
-        {
-          name: "Defensivturm 01 (rechts)",
-          shortName: "Defensivturm 1",
-          groups: [
-            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["Abraka_dabra", "Yell Over", "BRM80"] },
-            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["ShadowReaper", "Verena Rae", ""] }
-          ]
-        },
-        {
-          name: "Defensivturm 02 (links)",
-          shortName: "Defensivturm 2",
-          groups: [
-            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["GonFreecs92", "Yell Over", "Tungil"] },
-            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["Mortican", "Venomous Diva", ""] }
-          ]
-        },
-        {
-          name: "Defensivturm 03 (mitte)",
-          shortName: "Defensivturm 3",
-          groups: [
-            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["ShadowKing2nd", "", "TOX_Snowflake"] },
-            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["Arthuuuz", "Verena Rae", ""] }
-          ]
-        },
-        {
-          name: "Defensivturm 04 (rechts)",
-          shortName: "Defensivturm 4",
-          groups: [
-            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["Mortican", "--Aryama--", ""] },
-            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["ShadowKing2nd", "Starlikekx", "FREIHALTEN"] }
-          ]
-        },
-        {
-          name: "Defensivturm 05 (links)",
-          shortName: "Defensivturm 5",
-          groups: [
-            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["NachtSchwinge", "Verena Rae", "FREIHALTEN"] },
-            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["Blechmann", "Starlikekx", "Malapropos"] }
-          ]
-        }
-      ],
-      manaShrines: [
-        {
-          name: "Mana-Schrein 01 (rechts)",
-          shortName: "Mana-Schrein 1",
-          groups: [
-            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["strain 19", "GonFreecs92", "Rick2601"] },
-            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["NachtSchwinge", "h3adhunt3rz", "Yell Over"] }
-          ]
-        },
-        {
-          name: "Mana-Schrein 02 (links)",
-          shortName: "Mana-Schrein 2",
-          groups: [
-            { name: "Gruppe 01", shortGroup: "Gruppe 1", slots: ["h3adhunt3rz", "BRM80", "Kazoi"] },
-            { name: "Gruppe 02", shortGroup: "Gruppe 2", slots: ["Vallbrand", "Rick2601", "GonFreecs92"] },
-            { name: "Gruppe 03", shortGroup: "Gruppe 3", slots: ["Abraka_dabra", "NICHT-EXISTENT", "NICHT-EXISTENT"] }
-          ]
-        }
-      ],
-      castleGroups: [
-        { name: "H-Burg Gruppe 01", slots: ["strain 19", "DEGOLI", "Mortican"] },
-        { name: "H-Burg Gruppe 02", slots: ["NachtSchwinge", "DEGOLI", "SirBerster"] },
-        { name: "H-Burg Gruppe 03", slots: ["DEGOLI", "DEGOLI", "BRM80"] },
-        { name: "H-Burg Gruppe 04", slots: ["Elidas1989", "BRM80", "Starlikekx"] },
-        { name: "H-Burg Gruppe 05", slots: ["Venomous Diva", "Vallbrand", "Malapropos"] },
-        { name: "H-Burg Gruppe 06", slots: ["GonFreecs92", "--Aryama--", ""] },
-        { name: "H-Burg Gruppe 07", slots: ["Tungil", "Blechmann", "Malapropos"] },
-        { name: "H-Burg Gruppe 08", slots: ["NachtSchwinge", "", "SirBerster"] },
-        { name: "H-Burg Gruppe 09", slots: ["Starlikekx", "NICHT-EXISTENT", "NICHT-EXISTENT"] }
-      ]
+      members: [],
+      posten: [],
+      magicTowers: [],
+      defenseTowers: [],
+      manaShrines: [],
+      castleGroups: []
     };
 
     function normalizeLoadedState(rawState) {
@@ -977,6 +846,9 @@
     let hasUnsavedChanges = false;
     let currentSha = null;
     let modalMode = null;
+    let renameMemberIndex = null;
+    let discordCopyQueue = [];
+    let discordCopyIndex = 0;
 
     function getStoredPin() {
       return localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_PIN;
@@ -1037,6 +909,34 @@
 
     function isPlacedSlotValue(val) {
       return !isFreeSlotValue(val) && !isNonExistentSlot(val);
+    }
+
+    function renameMemberAcrossAssignments(oldName, newName) {
+      const oldTrim = (oldName || "").trim();
+      const newTrim = (newName || "").trim();
+      if (!oldTrim || !newTrim || oldTrim === newTrim) return;
+
+      (state.posten || []).forEach(p => {
+        if ((p.player || "").trim() === oldTrim) {
+          p.player = newTrim;
+        }
+      });
+
+      const updateGrouped = (list) => {
+        (list || []).forEach(item => {
+          (item.groups || []).forEach(g => {
+            g.slots = (g.slots || []).map(s => ((s || "").trim() === oldTrim ? newTrim : s));
+          });
+        });
+      };
+
+      updateGrouped(state.magicTowers);
+      updateGrouped(state.defenseTowers);
+      updateGrouped(state.manaShrines);
+
+      (state.castleGroups || []).forEach(cg => {
+        cg.slots = (cg.slots || []).map(s => ((s || "").trim() === oldTrim ? newTrim : s));
+      });
     }
 
     function getBuildingSlotCount(item) {
@@ -1194,6 +1094,8 @@
         const parsed = JSON.parse(decodeUtf8Base64(meta.content));
         state = normalizeLoadedState(parsed);
         hasUnsavedChanges = false;
+        discordCopyQueue = [];
+        discordCopyIndex = 0;
         const nowStr = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
         syncText.textContent = `Synchronisiert (${nowStr})`;
         if (!silent) hideBanner();
@@ -1274,6 +1176,8 @@
     function markDirty(skipFullRender = false) {
       if (!isAdmin) return;
       hasUnsavedChanges = true;
+      discordCopyQueue = [];
+      discordCopyIndex = 0;
       if (skipFullRender) {
         updateAdminChrome();
       } else {
@@ -1354,8 +1258,9 @@
       }
     }
 
-    function openModal(mode) {
+    function openModal(mode, memberIdx = null) {
       modalMode = mode;
+      renameMemberIndex = memberIdx;
       const backdrop = document.getElementById("modalBackdrop");
       const title = document.getElementById("modalTitle");
       const desc = document.getElementById("modalDesc");
@@ -1367,26 +1272,38 @@
       input.value = "";
 
       if (mode === "login") {
+        input.type = "password";
         title.textContent = "Admin-PIN eingeben";
         desc.innerHTML = 'Gib deinen Admin-PIN ein (Standard-PIN: <strong>1234</strong>).';
         input.placeholder = "Admin-PIN";
       } else if (mode === "changePin") {
+        input.type = "password";
         title.textContent = "Neuen Admin-PIN festlegen";
         desc.textContent = "Gib einen neuen Admin-PIN (mindestens 4 Zeichen) ein:";
         input.placeholder = "Neuer PIN";
       } else if (mode === "token") {
+        input.type = "password";
         title.textContent = "GitHub-Token hinterlegen";
         desc.innerHTML = 'Füge deinen Fine-grained Personal Access Token für <code>Starlikekx/shadow_siege</code> (Berechtigung: <strong>Contents: Read and write</strong>) ein. Er wird nur auf deinem Gerät gespeichert.';
         input.placeholder = "github_pat_...";
         input.value = getStoredToken();
+      } else if (mode === "renameMember") {
+        const currentMember = state.members[memberIdx];
+        input.type = "text";
+        title.textContent = "Mitglied umbenennen";
+        desc.innerHTML = `Neuer Name für <strong>${currentMember ? currentMember.name : ""}</strong> (Zuweisungen in Posten, Türmen, Schreinen &amp; Burg werden mit angepasst):`;
+        input.placeholder = "Neuer Mitgliedername";
+        input.value = currentMember ? currentMember.name : "";
       }
 
       backdrop.classList.remove("hidden");
       input.focus();
+      if (mode === "renameMember") input.select();
     }
 
     function closeModal() {
       modalMode = null;
+      renameMemberIndex = null;
       document.getElementById("modalBackdrop").classList.add("hidden");
     }
 
@@ -1464,7 +1381,7 @@
       return count;
     }
 
-    function buildDiscordSlotList() {
+    function buildDiscordSlotLines() {
       const lines = [];
 
       (state.posten || []).forEach(p => {
@@ -1499,7 +1416,26 @@
         });
       });
 
-      return lines.join("\n");
+      return lines;
+    }
+
+    function buildDiscordSlotListParts(maxLen = 1950) {
+      const lines = buildDiscordSlotLines();
+      const parts = [];
+      let current = "";
+
+      for (const line of lines) {
+        const candidate = current ? `${current}\n${line}` : line;
+        if (candidate.length <= maxLen) {
+          current = candidate;
+        } else {
+          if (current) parts.push(current);
+          current = line.length <= maxLen ? line : line.slice(0, maxLen);
+        }
+      }
+
+      if (current) parts.push(current);
+      return parts;
     }
 
     function abbreviateSlotMatch(matchStr) {
@@ -1904,7 +1840,15 @@
       return sel;
     }
 
+    function updateMemberCountBadge() {
+      const countBadge = document.getElementById("memberCountBadge");
+      const total = state.members.length;
+      countBadge.textContent = `${total}/${MAX_CLAN_MEMBERS}`;
+      countBadge.className = "badge" + (total > MAX_CLAN_MEMBERS ? " warn-cap" : "");
+    }
+
     function renderMembersTable(filter) {
+      updateMemberCountBadge();
       const tbody = document.getElementById("membersTableBody");
       const datalist = document.getElementById("memberDatalist");
       tbody.innerHTML = "";
@@ -1955,6 +1899,15 @@
 
         if (isAdmin) {
           const tdAction = document.createElement("td");
+          tdAction.style.display = "flex";
+          tdAction.style.gap = "6px";
+          tdAction.style.flexWrap = "wrap";
+
+          const renameBtn = document.createElement("button");
+          renameBtn.className = "secondary small";
+          renameBtn.textContent = "Umbenennen";
+          renameBtn.addEventListener("click", () => openModal("renameMember", idx));
+
           const delBtn = document.createElement("button");
           delBtn.className = "danger small";
           delBtn.textContent = "Entfernen";
@@ -1962,6 +1915,8 @@
             state.members.splice(idx, 1);
             markDirty();
           });
+
+          tdAction.appendChild(renameBtn);
           tdAction.appendChild(delBtn);
           tr.appendChild(tdAction);
         }
@@ -2140,9 +2095,45 @@
     document.getElementById("refreshCloudBtn").addEventListener("click", () => loadFromGitHub(false));
 
     document.getElementById("copyDiscordListBtn").addEventListener("click", async () => {
-      const text = buildDiscordSlotList();
-      await copyTextToClipboard(text);
-      showBanner("Discord-Liste in die Zwischenablage kopiert!", "success");
+      const parts = buildDiscordSlotListParts(1950);
+      if (!parts.length) {
+        showBanner("Keine Slots zum Kopieren vorhanden.", "error");
+        return;
+      }
+
+      if (parts.length === 1) {
+        discordCopyQueue = [];
+        discordCopyIndex = 0;
+        await copyTextToClipboard(parts[0]);
+        showBanner(`Discord-Liste kopiert (${parts[0].length} Zeichen).`, "success");
+        return;
+      }
+
+      const currentSig = parts.join("\n---\n");
+      const prevSig = discordCopyQueue.join("\n---\n");
+      if (currentSig !== prevSig || discordCopyIndex >= parts.length) {
+        discordCopyQueue = parts;
+        discordCopyIndex = 0;
+      }
+
+      const partToCopy = discordCopyQueue[discordCopyIndex];
+      await copyTextToClipboard(partToCopy);
+
+      const justCopiedNum = discordCopyIndex + 1;
+      discordCopyIndex += 1;
+
+      if (discordCopyIndex < discordCopyQueue.length) {
+        showBanner(
+          `Discord-Liste Teil ${justCopiedNum}/${discordCopyQueue.length} kopiert (${partToCopy.length} Zeichen). Jetzt in Discord einfügen und erneut klicken für Teil ${justCopiedNum + 1}/${discordCopyQueue.length}!`,
+          "success"
+        );
+      } else {
+        discordCopyIndex = 0;
+        showBanner(
+          `Discord-Liste Teil ${justCopiedNum}/${discordCopyQueue.length} kopiert (${partToCopy.length} Zeichen) – alle Teile erledigt!`,
+          "success"
+        );
+      }
     });
 
     document.getElementById("copyPlayerChatBtn").addEventListener("click", async () => {
@@ -2208,6 +2199,28 @@
         setStoredToken(val);
         closeModal();
         showBanner("GitHub-Token gespeichert. Du kannst Änderungen jetzt mit „Für alle speichern (GitHub)“ veröffentlichen.", "success");
+      } else if (modalMode === "renameMember") {
+        if (renameMemberIndex === null || !state.members[renameMemberIndex]) {
+          closeModal();
+          return;
+        }
+        if (!val) {
+          err.textContent = "Bitte einen Namen eingeben.";
+          err.classList.remove("hidden");
+          return;
+        }
+        const oldName = state.members[renameMemberIndex].name;
+        const duplicate = state.members.some((m, i) => i !== renameMemberIndex && m.name.toLowerCase() === val.toLowerCase());
+        if (duplicate) {
+          err.textContent = "Dieser Name existiert bereits in der Mitgliederliste.";
+          err.classList.remove("hidden");
+          return;
+        }
+        state.members[renameMemberIndex].name = val;
+        renameMemberAcrossAssignments(oldName, val);
+        closeModal();
+        showBanner(`„${oldName}“ wurde zu „${val}“ umbenannt (inkl. aller Slot-Zuweisungen).`, "success");
+        markDirty();
       }
     });
 
