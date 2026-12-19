@@ -154,7 +154,7 @@
   "posten": [
     {
       "id": "Posten 01",
-      "player": "Ganschi"
+      "player": "Frei"
     },
     {
       "id": "Posten 02",
@@ -249,7 +249,7 @@
           "name": "Gruppe 01",
           "shortGroup": "Gruppe 1",
           "slots": [
-            "Ganschi",
+            "Frei",
             "Elidas1989",
             "Tungdil"
           ]
@@ -271,7 +271,7 @@
           "name": "Gruppe 01",
           "shortGroup": "Gruppe 1",
           "slots": [
-            "Albaner19996",
+            "Frei",
             "Mortican",
             "Rick2601"
           ]
@@ -302,7 +302,7 @@
           "name": "Gruppe 02",
           "shortGroup": "Gruppe 2",
           "slots": [
-            "DarkEpic"
+            "Frei"
           ]
         }
       ]
@@ -479,7 +479,7 @@
       "name": "H-Burg Gruppe 01",
       "slots": [
         "strain 19",
-        "DEGOLI",
+        "Frei",
         "Mortican"
       ]
     },
@@ -487,15 +487,15 @@
       "name": "H-Burg Gruppe 02",
       "slots": [
         "NachtSchwinge",
-        "DEGOLI",
+        "Frei",
         "SirBerster"
       ]
     },
     {
       "name": "H-Burg Gruppe 03",
       "slots": [
-        "DEGOLI",
-        "DEGOLI",
+        "Frei",
+        "Frei",
         "BRM80"
       ]
     },
@@ -510,7 +510,7 @@
     {
       "name": "H-Burg Gruppe 05",
       "slots": [
-        "Venomous Diva",
+        "Frei",
         "Vallbrand",
         "Malapropos"
       ]
@@ -520,7 +520,7 @@
       "slots": [
         "GonFreecs92",
         "--Aryama--",
-        "Frei für Reserveteam"
+        "Frei"
       ]
     },
     {
@@ -535,7 +535,7 @@
       "name": "H-Burg Gruppe 08",
       "slots": [
         "NachtSchwinge",
-        "Frei für Reserveteam",
+        "~ Pray 4 Ray ~",
         "SirBerster"
       ]
     },
