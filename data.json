@@ -154,7 +154,7 @@
   "posten": [
     {
       "id": "Posten 01",
-      "player": "Frei"
+      "player": "Arthuuuz"
     },
     {
       "id": "Posten 02",
@@ -162,7 +162,7 @@
     },
     {
       "id": "Posten 03",
-      "player": "Arthuuuz"
+      "player": "MizzTKitty"
     },
     {
       "id": "Posten 04",
@@ -198,7 +198,7 @@
     },
     {
       "id": "Posten 12",
-      "player": "Frei"
+      "player": "Starlikekx"
     },
     {
       "id": "Posten 13",
@@ -354,8 +354,8 @@
           "name": "Gruppe 01",
           "shortGroup": "Gruppe 1",
           "slots": [
-            "ShadowKing2nd",
-            "",
+            "DEGOLI",
+            "Verena Rae",
             "TOX_Snowflake"
           ]
         },
@@ -363,7 +363,7 @@
           "name": "Gruppe 02",
           "shortGroup": "Gruppe 2",
           "slots": [
-            ""
+            "ShadowKing2nd"
           ]
         }
       ]
@@ -376,7 +376,7 @@
           "name": "Gruppe 01",
           "shortGroup": "Gruppe 1",
           "slots": [
-            "Mortican",
+            "Frei",
             "--Aryama--",
             ""
           ]
@@ -386,8 +386,8 @@
           "shortGroup": "Gruppe 2",
           "slots": [
             "ShadowKing2nd",
-            "Starlikekx",
-            "Frei für Reserveteam"
+            "Mortican",
+            "~ Pray 4 Ray ~"
           ]
         }
       ]
@@ -400,7 +400,7 @@
           "name": "Gruppe 01",
           "shortGroup": "Gruppe 1",
           "slots": [
-            "NachtSchwinge",
+            "Frei",
             "Verena Rae",
             "Frei für Reserveteam"
           ]
@@ -510,7 +510,7 @@
     {
       "name": "H-Burg Gruppe 05",
       "slots": [
-        "Frei",
+        "[CHS]L4R4Cr0fT",
         "Vallbrand",
         "Malapropos"
       ]
@@ -520,7 +520,7 @@
       "slots": [
         "GonFreecs92",
         "--Aryama--",
-        "Frei"
+        "~ grumpy Ray ~"
       ]
     },
     {
